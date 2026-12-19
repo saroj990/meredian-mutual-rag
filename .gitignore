@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+web/dist/
+
+# Local data written by the app
+data/storage/
+eval/reports/*.json
+!eval/reports/.gitkeep
+
+# Env and OS
+.env
+.DS_Store
