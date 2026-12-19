@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, getCurrentUser, setCurrentUser } from "./api";
 import type { User } from "./types";
 import PlainChat from "./components/PlainChat";
+import DocumentsPage from "./components/DocumentsPage";
 
 type Page = "assistant" | "documents";
 
@@ -61,6 +62,7 @@ export default function App() {
       {user && (
         <main className="main" key={user.user_id}>
           {page === "assistant" && <PlainChat />}
+          {page === "documents" && <DocumentsPage />}
         </main>
       )}
     </div>

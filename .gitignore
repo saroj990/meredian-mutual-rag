@@ -17,3 +17,4 @@ eval/reports/*.json
 # Env and OS
 .env
 .DS_Store
+web/tsconfig.tsbuildinfo

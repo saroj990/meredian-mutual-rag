@@ -46,7 +46,8 @@ CREATE TABLE chunks (
     text            text        NOT NULL,
     tsv             tsvector    GENERATED ALWAYS AS (
                         setweight(to_tsvector('english', coalesce(clause_title, '')), 'A') ||
-                        setweight(to_tsvector('english', text), 'B')
+                        setweight(to_tsvector('english', text), 'B') ||
+                        setweight(to_tsvector('english', breadcrumb), 'C')
                     ) STORED,
     embedding       vector(768) NOT NULL,
     FOREIGN KEY (doc_id, version) REFERENCES documents (doc_id, version) ON DELETE CASCADE

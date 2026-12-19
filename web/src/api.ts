@@ -45,10 +45,19 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-/** URL of a protected file, with the user in the query string (for links opened in a new tab). */
-export function fileUrl(path: string): string {
-  const sep = path.includes("?") ? "&" : "?";
-  return `${path}${sep}user=${encodeURIComponent(currentUserId ?? "")}`;
+/** Open a policy PDF at a page in a new tab. The file is fetched with the user header
+ * (so access is checked) and shown from a local blob URL. */
+export async function openPdf(docId: string, version: string, page = 1) {
+  const win = window.open("", "_blank");
+  const res = await fetch(`/api/documents/${encodeURIComponent(docId)}/versions/${encodeURIComponent(version)}/file`, {
+    headers: headers(),
+  });
+  if (!res.ok) {
+    win?.close();
+    throw new ApiError(res.status, "Document not available");
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = `${url}#page=${page}`;
 }
 
 type Handlers = Record<string, (data: any) => void>;
