@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1010
+Policy number: POL-MUM-MOT-287193
+Insured: Sahyadri Demo Logistics (driver Saanvi Verma)
+Mobile: +91 9770086184
+Email: saanvi.verma@example.com
+PAN: VARWM2389X
+Vehicle: Hyundai i20, 1197 cc, registration MH-02-DM-1451
+Date and time of loss: 2024-07-20, about 11:55
+Place of loss: Eastern Freeway
+Description by the insured: A two-wheeler hit the left side of my car while overtaking.
+Vehicle now at: Western Express Motors, Andheri
+Estimate from garage: Rs. 69,000
+Bank account for payment: 960662207495 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Sahyadri Demo Logistics (driver Saanvi Verma).

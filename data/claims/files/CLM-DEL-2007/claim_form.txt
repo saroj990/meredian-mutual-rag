@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2007
+Policy number: POL-DEL-MOT-825808
+Insured: Kabir Bhatia
+Mobile: +91 9843981564
+Email: kabir.bhatia@example.com
+PAN: KVUEA8903B
+Vehicle: Tata Nexon, 1199 cc, registration DL-3C-DM-5765
+Date and time of loss: 2024-09-27, about 21:55
+Place of loss: Vikas Marg
+Description by the insured: While parking, the car hit a pillar.
+Vehicle now at: Dwarka Car Clinic, Dwarka
+Estimate from garage: Rs. 43,000
+Bank account for payment: 394144262876 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Kabir Bhatia.

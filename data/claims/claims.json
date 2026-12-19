@@ -1,0 +1,2115 @@
+{
+  "_note": "Synthetic test data. All people, numbers and IDs are fictitious.",
+  "claims": [
+    {
+      "claim_id": "CLM-MUM-1001",
+      "policy_no": "POL-MUM-MOT-554710",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Survey completed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-11-04"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-11-08"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-11-09"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-11-11"
+        }
+      ],
+      "date_of_loss": "2024-10-30",
+      "reported_on": "2024-11-04",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Advait Bhatia",
+        "phone": "+91 9981836553",
+        "email": "advait.bhatia@example.com",
+        "pan": "TDMUB9313G",
+        "bank_account": "194650323160"
+      },
+      "amount_claimed": 86000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Honda City",
+        "cc": 1498,
+        "registration": "MH-02-DM-7955"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-11-04"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-11-04"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-11-04"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1002",
+      "policy_no": "POL-MUM-MOT-289505",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Documents pending",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-05-08"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-05-09"
+        }
+      ],
+      "date_of_loss": "2024-05-04",
+      "reported_on": "2024-05-08",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Ishita Rao",
+        "phone": "+91 9410965605",
+        "email": "ishita.rao@example.com",
+        "pan": "PETDU6054T",
+        "bank_account": "850829545519"
+      },
+      "amount_claimed": 142000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": "Waiting for the insured to confirm whether the Engine Protect add-on was bought.",
+      "payments": [],
+      "vehicle": {
+        "make_model": "Hyundai i20",
+        "cc": 1197,
+        "registration": "MH-02-DM-4078"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-05-08"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-05-08"
+        },
+        {
+          "doc_id": "email_2",
+          "type": "email",
+          "title": "Email 2",
+          "received_on": "2024-05-08"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1003",
+      "policy_no": "POL-MUM-MOT-288499",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Under assessment",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-02-22"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-02-28"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2025-03-02"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2025-03-03"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2025-03-08"
+        }
+      ],
+      "date_of_loss": "2025-02-21",
+      "reported_on": "2025-02-22",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Ayaan Deshmukh",
+        "phone": "+91 9670930264",
+        "email": "ayaan.deshmukh@example.com",
+        "pan": "PLQUQ6924K",
+        "bank_account": "972945345143"
+      },
+      "amount_claimed": 64000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Tata Nexon",
+        "cc": 1199,
+        "registration": "MH-02-DM-6627"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-02-22"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2025-02-22"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-02-22"
+        },
+        {
+          "doc_id": "email_2",
+          "type": "email",
+          "title": "Email 2",
+          "received_on": "2025-02-22"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1004",
+      "policy_no": "POL-MUM-MOT-198142",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Payment released",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-06-30"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-07-03"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-07-07"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-07-13"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-07-19"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-07-20"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-07-21"
+        }
+      ],
+      "date_of_loss": "2024-06-27",
+      "reported_on": "2024-06-30",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Diya Saxena",
+        "phone": "+91 9817491316",
+        "email": "diya.saxena@example.com",
+        "pan": "CTULL6737V",
+        "bank_account": "737788361803"
+      },
+      "amount_claimed": 134000,
+      "amount_approved": 98500,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-MUM-1004-1",
+          "date": "2024-07-21",
+          "amount": 98500,
+          "mode": "NEFT",
+          "utr": "DEMOUTR7208979824",
+          "to_account": "737788361803",
+          "payee": "Network garage / hospital"
+        }
+      ],
+      "vehicle": {
+        "make_model": "Toyota Innova Crysta",
+        "cc": 2393,
+        "registration": "MH-02-DM-6685"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-06-30"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-06-30"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-06-30"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1005",
+      "policy_no": "POL-MUM-MOT-535469",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Closed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-06-21"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-06-24"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-06-30"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-07-04"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-07-06"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-07-08"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-07-09"
+        },
+        {
+          "status": "Closed",
+          "date": "2024-07-11"
+        }
+      ],
+      "date_of_loss": "2024-06-16",
+      "reported_on": "2024-06-21",
+      "place_of_loss": "Western Express Highway",
+      "insured": {
+        "name": "Arjun Menon",
+        "phone": "+91 9519779047",
+        "email": "arjun.menon@example.com",
+        "pan": "RCFQN5552E",
+        "bank_account": "575965182681"
+      },
+      "amount_claimed": 158000,
+      "amount_approved": 123800,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-MUM-1005-1",
+          "date": "2024-07-11",
+          "amount": 123800,
+          "mode": "NEFT",
+          "utr": "DEMOUTR3828307593",
+          "to_account": "575965182681",
+          "payee": "Insured"
+        }
+      ],
+      "vehicle": {
+        "make_model": "Kia Seltos",
+        "cc": 1497,
+        "registration": "MH-02-DM-3987"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-06-21"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-06-21"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-06-21"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1006",
+      "policy_no": "POL-MUM-MOT-604913",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Registered",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-06-19"
+        }
+      ],
+      "date_of_loss": "2024-06-14",
+      "reported_on": "2024-06-19",
+      "place_of_loss": "Eastern Freeway",
+      "insured": {
+        "name": "Zoya Saxena",
+        "phone": "+91 9763135165",
+        "email": "zoya.saxena@example.com",
+        "pan": "WXZBQ7428N",
+        "bank_account": "531210330628"
+      },
+      "amount_claimed": 44000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Maruti Swift",
+        "cc": 1197,
+        "registration": "MH-02-DM-4122"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-06-19"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-06-19"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1007",
+      "policy_no": "POL-MUM-MOT-255766",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Rejected",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-02-12"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-02-18"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2025-02-21"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2025-02-24"
+        },
+        {
+          "status": "Rejected",
+          "date": "2025-03-04"
+        }
+      ],
+      "date_of_loss": "2025-02-12",
+      "reported_on": "2025-02-12",
+      "place_of_loss": "Eastern Freeway",
+      "insured": {
+        "name": "Ananya Saxena",
+        "phone": "+91 9708579269",
+        "email": "ananya.saxena@example.com",
+        "pan": "ETDMV1417C",
+        "bank_account": "331388495671"
+      },
+      "amount_claimed": 114000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Tata Nexon",
+        "cc": 1199,
+        "registration": "MH-02-DM-3012"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-02-12"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2025-02-12"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-02-12"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1008",
+      "policy_no": "POL-MUM-MOT-894970",
+      "policy": {
+        "doc_id": "MM-FLEET-MUM",
+        "version": "2024-06",
+        "underlying": "MM-PCP"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Approved",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-06-07"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-06-12"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-06-15"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-06-21"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-06-22"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-06-28"
+        }
+      ],
+      "date_of_loss": "2024-06-02",
+      "reported_on": "2024-06-07",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Sahyadri Demo Logistics (driver Kabir Bhatia)",
+        "phone": "+91 9384280550",
+        "email": "kabir.bhatia@example.com",
+        "pan": "RYFSA4362S",
+        "bank_account": "260467504949"
+      },
+      "amount_claimed": 157000,
+      "amount_approved": 146000,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Tata Nexon",
+        "cc": 1199,
+        "registration": "MH-02-DM-7008"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-06-07"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-06-07"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-06-07"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1009",
+      "policy_no": "POL-MUM-MOT-826161",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2023-04"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Survey scheduled",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-01-15"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-01-20"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-01-23"
+        }
+      ],
+      "date_of_loss": "2024-01-10",
+      "reported_on": "2024-01-15",
+      "place_of_loss": "LBS Marg, Kurla",
+      "insured": {
+        "name": "Saanvi Pillai",
+        "phone": "+91 9314660300",
+        "email": "saanvi.pillai@example.com",
+        "pan": "SRMZA1457J",
+        "bank_account": "385496097165"
+      },
+      "amount_claimed": 67000,
+      "amount_approved": null,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Maruti Swift",
+        "cc": 1197,
+        "registration": "MH-02-DM-6726"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-01-15"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-01-15"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-1010",
+      "policy_no": "POL-MUM-MOT-287193",
+      "policy": {
+        "doc_id": "MM-FLEET-MUM",
+        "version": "2024-06",
+        "underlying": "MM-PCP"
+      },
+      "branch": "MUM",
+      "product_line": "Motor",
+      "status": "Payment released",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-07-22"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-07-26"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-08-01"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-08-04"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-08-05"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-08-11"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-08-15"
+        }
+      ],
+      "date_of_loss": "2024-07-20",
+      "reported_on": "2024-07-22",
+      "place_of_loss": "Eastern Freeway",
+      "insured": {
+        "name": "Sahyadri Demo Logistics (driver Saanvi Verma)",
+        "phone": "+91 9770086184",
+        "email": "saanvi.verma@example.com",
+        "pan": "VARWM2389X",
+        "bank_account": "960662207495"
+      },
+      "amount_claimed": 69000,
+      "amount_approved": 57200,
+      "handler": "Asha (mum_motor)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-MUM-1010-1",
+          "date": "2024-08-15",
+          "amount": 57200,
+          "mode": "NEFT",
+          "utr": "DEMOUTR9954659983",
+          "to_account": "960662207495",
+          "payee": "Insured"
+        }
+      ],
+      "vehicle": {
+        "make_model": "Hyundai i20",
+        "cc": 1197,
+        "registration": "MH-02-DM-1451"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-07-22"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-07-22"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-07-22"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3001",
+      "policy_no": "POL-MUM-HLT-900776",
+      "policy": {
+        "doc_id": "MM-FFH",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Under medical review",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-04-22"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-04-27"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2025-04-30"
+        }
+      ],
+      "date_of_loss": "2025-04-17",
+      "reported_on": "2025-04-22",
+      "insured": {
+        "name": "Aarav Kulkarni",
+        "phone": "+91 9904765445",
+        "email": "aarav.kulkarni@example.com",
+        "pan": "EPGGA5126G",
+        "bank_account": "651014096081"
+      },
+      "amount_claimed": 163000,
+      "amount_approved": null,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Powai Demo Multispeciality, Powai",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-04-22"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2025-04-22"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-04-22"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3002",
+      "policy_no": "POL-MUM-HLT-292002",
+      "policy": {
+        "doc_id": "MM-IHI",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Documents pending",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-03-20"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-03-25"
+        }
+      ],
+      "date_of_loss": "2025-03-16",
+      "reported_on": "2025-03-20",
+      "insured": {
+        "name": "Kiara Naik",
+        "phone": "+91 9654867725",
+        "email": "kiara.naik@example.com",
+        "pan": "PSETE9577S",
+        "bank_account": "952293846700"
+      },
+      "amount_claimed": 300000,
+      "amount_approved": null,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Seaview Demo Hospital, Bandra",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-03-20"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-03-20"
+        },
+        {
+          "doc_id": "email_2",
+          "type": "email",
+          "title": "Email 2",
+          "received_on": "2025-03-20"
+        },
+        {
+          "doc_id": "email_3",
+          "type": "email",
+          "title": "Email 3",
+          "received_on": "2025-03-20"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3003",
+      "policy_no": "POL-MUM-HLT-689015",
+      "policy": {
+        "doc_id": "MM-IHI",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Payment released",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-09-29"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-09-30"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-10-01"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-10-05"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-10-08"
+        }
+      ],
+      "date_of_loss": "2024-09-24",
+      "reported_on": "2024-09-29",
+      "insured": {
+        "name": "Ananya Deshmukh",
+        "phone": "+91 9696401168",
+        "email": "ananya.deshmukh@example.com",
+        "pan": "RDTBH4134J",
+        "bank_account": "946289800161"
+      },
+      "amount_claimed": 90000,
+      "amount_approved": 75300,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-MUM-3003-1",
+          "date": "2024-10-08",
+          "amount": 75300,
+          "mode": "NEFT",
+          "utr": "DEMOUTR6485470132",
+          "to_account": "946289800161",
+          "payee": "Insured"
+        }
+      ],
+      "hospital": "Powai Demo Multispeciality, Powai",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-09-29"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-09-29"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-09-29"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3004",
+      "policy_no": "POL-MUM-HLT-914672",
+      "policy": {
+        "doc_id": "MM-FFH",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Approved",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-11-27"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-11-29"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-12-05"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-12-11"
+        }
+      ],
+      "date_of_loss": "2024-11-26",
+      "reported_on": "2024-11-27",
+      "insured": {
+        "name": "Reyansh Joshi",
+        "phone": "+91 9521298041",
+        "email": "reyansh.joshi@example.com",
+        "pan": "QLCXH8017C",
+        "bank_account": "835352903342"
+      },
+      "amount_claimed": 195000,
+      "amount_approved": 175500,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Seaview Demo Hospital, Bandra",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-11-27"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-11-27"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-11-27"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3005",
+      "policy_no": "POL-MUM-HLT-857230",
+      "policy": {
+        "doc_id": "MM-IHI",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Closed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-12-17"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-12-20"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-12-21"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-12-24"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-12-29"
+        },
+        {
+          "status": "Closed",
+          "date": "2025-01-02"
+        }
+      ],
+      "date_of_loss": "2024-12-16",
+      "reported_on": "2024-12-17",
+      "insured": {
+        "name": "Ananya Pillai",
+        "phone": "+91 9993830661",
+        "email": "ananya.pillai@example.com",
+        "pan": "HFYPS7616L",
+        "bank_account": "316557733494"
+      },
+      "amount_claimed": 222000,
+      "amount_approved": 176100,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-MUM-3005-1",
+          "date": "2025-01-02",
+          "amount": 176100,
+          "mode": "NEFT",
+          "utr": "DEMOUTR5372628807",
+          "to_account": "316557733494",
+          "payee": "Insured"
+        }
+      ],
+      "hospital": "Powai Demo Multispeciality, Powai",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-12-17"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-12-17"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-12-17"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-MUM-3006",
+      "policy_no": "POL-MUM-HLT-698312",
+      "policy": {
+        "doc_id": "MM-FFH",
+        "version": "2024-07"
+      },
+      "branch": "MUM",
+      "product_line": "Health",
+      "status": "Registered",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-08-26"
+        }
+      ],
+      "date_of_loss": "2024-08-24",
+      "reported_on": "2024-08-26",
+      "insured": {
+        "name": "Ananya Iyer",
+        "phone": "+91 9936442127",
+        "email": "ananya.iyer@example.com",
+        "pan": "FJEPX5237N",
+        "bank_account": "689052050014"
+      },
+      "amount_claimed": 303000,
+      "amount_approved": null,
+      "handler": "Rohan (mum_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Powai Demo Multispeciality, Powai",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-08-26"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-08-26"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2001",
+      "policy_no": "POL-DEL-MOT-112107",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Survey completed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-05-20"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-05-23"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-05-28"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-06-01"
+        }
+      ],
+      "date_of_loss": "2024-05-18",
+      "reported_on": "2024-05-20",
+      "place_of_loss": "Vikas Marg",
+      "insured": {
+        "name": "Diya Sethi",
+        "phone": "+91 9781224235",
+        "email": "diya.sethi@example.com",
+        "pan": "CJCVH2091J",
+        "bank_account": "236849576452"
+      },
+      "amount_claimed": 134000,
+      "amount_approved": null,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Kia Seltos",
+        "cc": 1497,
+        "registration": "DL-3C-DM-3117"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-05-20"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-05-20"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-05-20"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2002",
+      "policy_no": "POL-DEL-MOT-119329",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Payment released",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-02-28"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-03-06"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2025-03-11"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2025-03-16"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2025-03-18"
+        },
+        {
+          "status": "Approved",
+          "date": "2025-03-23"
+        },
+        {
+          "status": "Payment released",
+          "date": "2025-03-27"
+        }
+      ],
+      "date_of_loss": "2025-02-26",
+      "reported_on": "2025-02-28",
+      "place_of_loss": "NH-48 near Mahipalpur",
+      "insured": {
+        "name": "Arjun Menon",
+        "phone": "+91 9321052888",
+        "email": "arjun.menon@example.com",
+        "pan": "KQSXF5432M",
+        "bank_account": "120631643975"
+      },
+      "amount_claimed": 82000,
+      "amount_approved": 59700,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-DEL-2002-1",
+          "date": "2025-03-27",
+          "amount": 59700,
+          "mode": "NEFT",
+          "utr": "DEMOUTR7471166901",
+          "to_account": "120631643975",
+          "payee": "Network garage / hospital"
+        }
+      ],
+      "vehicle": {
+        "make_model": "Hyundai i20",
+        "cc": 1197,
+        "registration": "DL-3C-DM-6614"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-02-28"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2025-02-28"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-02-28"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2003",
+      "policy_no": "POL-DEL-MOT-294355",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Documents pending",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-11-18"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-11-20"
+        }
+      ],
+      "date_of_loss": "2024-11-17",
+      "reported_on": "2024-11-18",
+      "place_of_loss": "NH-48 near Mahipalpur",
+      "insured": {
+        "name": "Kabir Kapoor",
+        "phone": "+91 9814282776",
+        "email": "kabir.kapoor@example.com",
+        "pan": "NSXKV4968Y",
+        "bank_account": "148503316910"
+      },
+      "amount_claimed": 135000,
+      "amount_approved": null,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Maruti Swift",
+        "cc": 1197,
+        "registration": "DL-3C-DM-5312"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-11-18"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-11-18"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2004",
+      "policy_no": "POL-DEL-MOT-105191",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Under assessment",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-08-02"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-08-03"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-08-06"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-08-07"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-08-09"
+        }
+      ],
+      "date_of_loss": "2024-07-31",
+      "reported_on": "2024-08-02",
+      "place_of_loss": "Vikas Marg",
+      "insured": {
+        "name": "Ishita Menon",
+        "phone": "+91 9460060835",
+        "email": "ishita.menon@example.com",
+        "pan": "NCRJS4292H",
+        "bank_account": "952571347660"
+      },
+      "amount_claimed": 95000,
+      "amount_approved": null,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Maruti Swift",
+        "cc": 1197,
+        "registration": "DL-3C-DM-7454"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-08-02"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-08-02"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-08-02"
+        },
+        {
+          "doc_id": "email_2",
+          "type": "email",
+          "title": "Email 2",
+          "received_on": "2024-08-02"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2005",
+      "policy_no": "POL-DEL-MOT-951673",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Closed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-09-29"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-10-04"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-10-06"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-10-11"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-10-16"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-10-21"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-10-22"
+        },
+        {
+          "status": "Closed",
+          "date": "2024-10-28"
+        }
+      ],
+      "date_of_loss": "2024-09-24",
+      "reported_on": "2024-09-29",
+      "place_of_loss": "Vikas Marg",
+      "insured": {
+        "name": "Riya Pillai",
+        "phone": "+91 9260484838",
+        "email": "riya.pillai@example.com",
+        "pan": "KZVWE1717Y",
+        "bank_account": "666471579036"
+      },
+      "amount_claimed": 127000,
+      "amount_approved": 112800,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-DEL-2005-1",
+          "date": "2024-10-28",
+          "amount": 112800,
+          "mode": "NEFT",
+          "utr": "DEMOUTR1987587879",
+          "to_account": "666471579036",
+          "payee": "Insured"
+        }
+      ],
+      "vehicle": {
+        "make_model": "Hyundai i20",
+        "cc": 1197,
+        "registration": "DL-3C-DM-6909"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-09-29"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-09-29"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-09-29"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2006",
+      "policy_no": "POL-DEL-MOT-987235",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Approved",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-04-15"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-04-18"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2024-04-20"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2024-04-26"
+        },
+        {
+          "status": "Under assessment",
+          "date": "2024-04-28"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-04-30"
+        }
+      ],
+      "date_of_loss": "2024-04-12",
+      "reported_on": "2024-04-15",
+      "place_of_loss": "Vikas Marg",
+      "insured": {
+        "name": "Navya Kapoor",
+        "phone": "+91 9903443818",
+        "email": "navya.kapoor@example.com",
+        "pan": "STCXS2082Z",
+        "bank_account": "622855524586"
+      },
+      "amount_claimed": 82000,
+      "amount_approved": 74300,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Tata Nexon",
+        "cc": 1199,
+        "registration": "DL-3C-DM-9092"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-04-15"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2024-04-15"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-04-15"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2007",
+      "policy_no": "POL-DEL-MOT-825808",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Registered",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-09-29"
+        }
+      ],
+      "date_of_loss": "2024-09-27",
+      "reported_on": "2024-09-29",
+      "place_of_loss": "Vikas Marg",
+      "insured": {
+        "name": "Kabir Bhatia",
+        "phone": "+91 9843981564",
+        "email": "kabir.bhatia@example.com",
+        "pan": "KVUEA8903B",
+        "bank_account": "394144262876"
+      },
+      "amount_claimed": 43000,
+      "amount_approved": null,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Tata Nexon",
+        "cc": 1199,
+        "registration": "DL-3C-DM-5765"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-09-29"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-09-29"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-2008",
+      "policy_no": "POL-DEL-MOT-320030",
+      "policy": {
+        "doc_id": "MM-PCP",
+        "version": "2024-04"
+      },
+      "branch": "DEL",
+      "product_line": "Motor",
+      "status": "Rejected",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-01-18"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2025-01-20"
+        },
+        {
+          "status": "Survey scheduled",
+          "date": "2025-01-21"
+        },
+        {
+          "status": "Survey completed",
+          "date": "2025-01-26"
+        },
+        {
+          "status": "Rejected",
+          "date": "2025-02-07"
+        }
+      ],
+      "date_of_loss": "2025-01-17",
+      "reported_on": "2025-01-18",
+      "place_of_loss": "Ring Road, Ashram",
+      "insured": {
+        "name": "Shaurya Malhotra",
+        "phone": "+91 9192185305",
+        "email": "shaurya.malhotra@example.com",
+        "pan": "RAKQC9300Q",
+        "bank_account": "396326831719"
+      },
+      "amount_claimed": 117000,
+      "amount_approved": null,
+      "handler": "Vikram (del_motor)",
+      "next_step": null,
+      "payments": [],
+      "vehicle": {
+        "make_model": "Toyota Innova Crysta",
+        "cc": 2393,
+        "registration": "DL-3C-DM-9586"
+      },
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-01-18"
+        },
+        {
+          "doc_id": "survey_report",
+          "type": "survey_report",
+          "title": "Survey report",
+          "received_on": "2025-01-18"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-01-18"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4001",
+      "policy_no": "POL-DEL-HLT-226782",
+      "policy": {
+        "doc_id": "MM-GHE-DEL",
+        "version": "2024-09"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Under medical review",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-12-18"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-12-21"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-12-22"
+        }
+      ],
+      "date_of_loss": "2024-12-15",
+      "reported_on": "2024-12-18",
+      "insured": {
+        "name": "Saanvi Verma",
+        "phone": "+91 9103855236",
+        "email": "saanvi.verma@example.com",
+        "pan": "RXQNK3305P",
+        "bank_account": "513794157995"
+      },
+      "amount_claimed": 201000,
+      "amount_approved": null,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Rajdhani Demo Medical Centre, Rohini",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-12-18"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-12-18"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-12-18"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4002",
+      "policy_no": "POL-DEL-HLT-256148",
+      "policy": {
+        "doc_id": "MM-FFH",
+        "version": "2024-07"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Payment released",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-08-20"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-08-22"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-08-25"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-08-29"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-09-03"
+        }
+      ],
+      "date_of_loss": "2024-08-18",
+      "reported_on": "2024-08-20",
+      "insured": {
+        "name": "Aarav Menon",
+        "phone": "+91 9518932250",
+        "email": "aarav.menon@example.com",
+        "pan": "UCMPJ1790J",
+        "bank_account": "156271415360"
+      },
+      "amount_claimed": 378000,
+      "amount_approved": 296900,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-DEL-4002-1",
+          "date": "2024-09-03",
+          "amount": 296900,
+          "mode": "NEFT",
+          "utr": "DEMOUTR8615765755",
+          "to_account": "156271415360",
+          "payee": "Network garage / hospital"
+        }
+      ],
+      "hospital": "Rajdhani Demo Medical Centre, Rohini",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-08-20"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-08-20"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-08-20"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4003",
+      "policy_no": "POL-DEL-HLT-395432",
+      "policy": {
+        "doc_id": "MM-GHE-DEL",
+        "version": "2024-09"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Documents pending",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-05-11"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-05-14"
+        }
+      ],
+      "date_of_loss": "2024-05-06",
+      "reported_on": "2024-05-11",
+      "insured": {
+        "name": "Arjun Iyer",
+        "phone": "+91 9760258959",
+        "email": "arjun.iyer@example.com",
+        "pan": "EWKRB3085F",
+        "bank_account": "557294548592"
+      },
+      "amount_claimed": 215000,
+      "amount_approved": null,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Rajdhani Demo Medical Centre, Rohini",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-05-11"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-05-11"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4004",
+      "policy_no": "POL-DEL-HLT-674394",
+      "policy": {
+        "doc_id": "MM-IHI",
+        "version": "2024-07"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Approved",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-06-12"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-06-14"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-06-16"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-06-17"
+        }
+      ],
+      "date_of_loss": "2024-06-11",
+      "reported_on": "2024-06-12",
+      "insured": {
+        "name": "Navya Pillai",
+        "phone": "+91 9180713812",
+        "email": "navya.pillai@example.com",
+        "pan": "GSRTH8421L",
+        "bank_account": "937503483443"
+      },
+      "amount_claimed": 270000,
+      "amount_approved": 220900,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Capital Demo Hospital, Saket",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-06-12"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-06-12"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-06-12"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4005",
+      "policy_no": "POL-DEL-HLT-477639",
+      "policy": {
+        "doc_id": "MM-GHE-DEL",
+        "version": "2024-09"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Closed",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2024-04-26"
+        },
+        {
+          "status": "Documents pending",
+          "date": "2024-04-28"
+        },
+        {
+          "status": "Under medical review",
+          "date": "2024-05-04"
+        },
+        {
+          "status": "Approved",
+          "date": "2024-05-09"
+        },
+        {
+          "status": "Payment released",
+          "date": "2024-05-14"
+        },
+        {
+          "status": "Closed",
+          "date": "2024-05-20"
+        }
+      ],
+      "date_of_loss": "2024-04-21",
+      "reported_on": "2024-04-26",
+      "insured": {
+        "name": "Ayaan Joshi",
+        "phone": "+91 9511069044",
+        "email": "ayaan.joshi@example.com",
+        "pan": "PZSGN5427L",
+        "bank_account": "167654801623"
+      },
+      "amount_claimed": 295000,
+      "amount_approved": 231200,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [
+        {
+          "payment_id": "PAY-DEL-4005-1",
+          "date": "2024-05-20",
+          "amount": 231200,
+          "mode": "NEFT",
+          "utr": "DEMOUTR6362067588",
+          "to_account": "167654801623",
+          "payee": "Insured"
+        }
+      ],
+      "hospital": "Rajdhani Demo Medical Centre, Rohini",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2024-04-26"
+        },
+        {
+          "doc_id": "discharge_summary",
+          "type": "discharge_summary",
+          "title": "Discharge summary",
+          "received_on": "2024-04-26"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2024-04-26"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-DEL-4006",
+      "policy_no": "POL-DEL-HLT-261877",
+      "policy": {
+        "doc_id": "MM-IHI",
+        "version": "2024-07"
+      },
+      "branch": "DEL",
+      "product_line": "Health",
+      "status": "Registered",
+      "status_history": [
+        {
+          "status": "Registered",
+          "date": "2025-04-12"
+        }
+      ],
+      "date_of_loss": "2025-04-09",
+      "reported_on": "2025-04-12",
+      "insured": {
+        "name": "Ishita Sethi",
+        "phone": "+91 9625944909",
+        "email": "ishita.sethi@example.com",
+        "pan": "ACNSQ8355H",
+        "bank_account": "219327536739"
+      },
+      "amount_claimed": 154000,
+      "amount_approved": null,
+      "handler": "Priya (del_health)",
+      "next_step": null,
+      "payments": [],
+      "hospital": "Capital Demo Hospital, Saket",
+      "documents": [
+        {
+          "doc_id": "claim_form",
+          "type": "claim_form",
+          "title": "Claim form",
+          "received_on": "2025-04-12"
+        },
+        {
+          "doc_id": "email_1",
+          "type": "email",
+          "title": "Email 1",
+          "received_on": "2025-04-12"
+        }
+      ]
+    }
+  ]
+}

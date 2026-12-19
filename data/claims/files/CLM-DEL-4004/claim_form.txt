@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4004
+Policy number: POL-DEL-HLT-674394
+Insured person: Navya Pillai
+Mobile: +91 9180713812
+Email: navya.pillai@example.com
+PAN: GSRTH8421L
+Hospital: Capital Demo Hospital, Saket
+Admission: 2024-06-11 for 3 days
+Diagnosis: Gall bladder stones
+Amount claimed: Rs. 2,70,000 (hospital bill Rs. 2,29,500, pre- and post-hospitalisation Rs. 40,500)
+Room category: twin sharing
+Bank account for payment: 937503483443 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Navya Pillai.

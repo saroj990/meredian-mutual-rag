@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1005
+Policy number: POL-MUM-MOT-535469
+Insured: Arjun Menon
+Mobile: +91 9519779047
+Email: arjun.menon@example.com
+PAN: RCFQN5552E
+Vehicle: Kia Seltos, 1497 cc, registration MH-02-DM-3987
+Date and time of loss: 2024-06-16, about 7:20
+Place of loss: Western Express Highway
+Description by the insured: While parking, the car hit a pillar.
+Vehicle now at: Harbour Line Auto Works, Vashi
+Estimate from garage: Rs. 1,58,000
+Bank account for payment: 575965182681 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Arjun Menon.

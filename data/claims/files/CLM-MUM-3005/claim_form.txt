@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3005
+Policy number: POL-MUM-HLT-857230
+Insured person: Ananya Pillai
+Mobile: +91 9993830661
+Email: ananya.pillai@example.com
+PAN: HFYPS7616L
+Hospital: Powai Demo Multispeciality, Powai
+Admission: 2024-12-16 for 2 days
+Diagnosis: Fracture of left forearm
+Amount claimed: Rs. 2,22,000 (hospital bill Rs. 1,88,700, pre- and post-hospitalisation Rs. 33,300)
+Room category: single private room
+Bank account for payment: 316557733494 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Ananya Pillai.

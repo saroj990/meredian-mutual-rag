@@ -16,7 +16,7 @@ ALLOWED_FIELDS = {
     "event", "request_id", "user_hash", "mode", "status", "intent", "tool",
     "latency_ms", "ttft_ms", "tokens_in", "tokens_out", "chunks", "gate",
     "error_code", "job_id", "item_id", "stage", "doc_id", "version", "pages", "clauses",
-    "http_status", "path", "model", "truncated", "instructions_removed", "injection_leak",
+    "http_status", "path", "model", "truncated", "instructions_removed", "injection_leak", "cached",
 }
 MAX_STRING = 80
 

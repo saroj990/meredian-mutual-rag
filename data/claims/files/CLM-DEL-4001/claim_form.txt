@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4001
+Policy number: POL-DEL-HLT-226782
+Insured person: Saanvi Verma
+Mobile: +91 9103855236
+Email: saanvi.verma@example.com
+PAN: RXQNK3305P
+Hospital: Rajdhani Demo Medical Centre, Rohini
+Admission: 2024-12-15 for 2 days
+Diagnosis: Dengue fever
+Amount claimed: Rs. 2,01,000 (hospital bill Rs. 1,70,850, pre- and post-hospitalisation Rs. 30,150)
+Room category: single private room
+Bank account for payment: 513794157995 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Saanvi Verma.

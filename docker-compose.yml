@@ -41,6 +41,20 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      claims-api:
+        condition: service_started
+
+  # Mock of the on-premises claims API (synthetic data). Same image, different
+  # command. Only the app can reach it: no port on the host.
+  claims-api:
+    build: .
+    command: ["uvicorn", "mock_claims_api.main:app", "--host", "0.0.0.0", "--port", "8100"]
+    environment:
+      CLAIMS_API_KEY: ${CLAIMS_API_KEY:-local-service-key}
+      DATA_DIR: /app/data
+    volumes:
+      - ./api:/app/api
+      - ./data:/app/data:ro
 
 volumes:
   pgdata:

@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Saanvi Verma
+Hospital: Rajdhani Demo Medical Centre, Rohini
+Admitted: 2024-12-15  Discharged: 2024-12-17
+Diagnosis: Dengue fever
+Treatment: IV antibiotics and supportive care.
+Condition at discharge: stable. Review after 7 days.

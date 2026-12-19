@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Ayaan Joshi
+Hospital: Rajdhani Demo Medical Centre, Rohini
+Admitted: 2024-04-21  Discharged: 2024-04-25
+Diagnosis: Pneumonia
+Treatment: Medical management and observation.
+Condition at discharge: stable. Review after 7 days.

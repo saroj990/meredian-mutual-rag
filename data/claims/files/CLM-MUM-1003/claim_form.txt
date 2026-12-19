@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1003
+Policy number: POL-MUM-MOT-288499
+Insured: Ayaan Deshmukh
+Mobile: +91 9670930264
+Email: ayaan.deshmukh@example.com
+PAN: PLQUQ6924K
+Vehicle: Tata Nexon, 1199 cc, registration MH-02-DM-6627
+Date and time of loss: 2025-02-21, about 16:05
+Place of loss: LBS Marg, Kurla
+Description by the insured: A two-wheeler hit the left side of my car while overtaking.
+Vehicle now at: Sion Car Care, Sion
+Estimate from garage: Rs. 64,000
+Bank account for payment: 972945345143 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Ayaan Deshmukh.

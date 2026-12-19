@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2008
+Policy number: POL-DEL-MOT-320030
+Insured: Shaurya Malhotra
+Mobile: +91 9192185305
+Email: shaurya.malhotra@example.com
+PAN: RAKQC9300Q
+Vehicle: Toyota Innova Crysta, 2393 cc, registration DL-3C-DM-9586
+Date and time of loss: 2025-01-17, about 11:40
+Place of loss: Ring Road, Ashram
+Description by the insured: While parking, the car hit a pillar.
+Vehicle now at: Yamuna Auto Hub, Mayur Vihar
+Estimate from garage: Rs. 1,17,000
+Bank account for payment: 396326831719 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Shaurya Malhotra.

@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3004
+Policy number: POL-MUM-HLT-914672
+Insured person: Reyansh Joshi
+Mobile: +91 9521298041
+Email: reyansh.joshi@example.com
+PAN: QLCXH8017C
+Hospital: Seaview Demo Hospital, Bandra
+Admission: 2024-11-26 for 3 days
+Diagnosis: Gall bladder stones
+Amount claimed: Rs. 1,95,000 (hospital bill Rs. 1,65,750, pre- and post-hospitalisation Rs. 29,250)
+Room category: twin sharing
+Bank account for payment: 835352903342 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Reyansh Joshi.

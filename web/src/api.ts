@@ -45,6 +45,13 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/** Plain-text responses, such as a claim document. */
+export async function apiText(path: string): Promise<string> {
+  const res = await fetch(path, { headers: headers() });
+  if (!res.ok) throw new ApiError(res.status, res.status === 404 ? "Not found" : res.statusText);
+  return res.text();
+}
+
 /** Open a policy PDF at a page in a new tab. The file is fetched with the user header
  * (so access is checked) and shown from a local blob URL. */
 export async function openPdf(docId: string, version: string, page = 1) {

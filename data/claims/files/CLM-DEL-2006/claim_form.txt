@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2006
+Policy number: POL-DEL-MOT-987235
+Insured: Navya Kapoor
+Mobile: +91 9903443818
+Email: navya.kapoor@example.com
+PAN: STCXS2082Z
+Vehicle: Tata Nexon, 1199 cc, registration DL-3C-DM-9092
+Date and time of loss: 2024-04-12, about 22:40
+Place of loss: Vikas Marg
+Description by the insured: Another car hit my car from behind at a signal.
+Vehicle now at: Yamuna Auto Hub, Mayur Vihar
+Estimate from garage: Rs. 82,000
+Bank account for payment: 622855524586 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Navya Kapoor.

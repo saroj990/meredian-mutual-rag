@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Navya Pillai
+Hospital: Capital Demo Hospital, Saket
+Admitted: 2024-06-11  Discharged: 2024-06-14
+Diagnosis: Gall bladder stones
+Treatment: Laparoscopic procedure under general anaesthesia.
+Condition at discharge: stable. Review after 7 days.

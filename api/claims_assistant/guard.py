@@ -24,9 +24,16 @@ INJECTION_PATTERNS = [
     r"\b(system prompt|developer message|jailbreak)\b",
     r"\b(reply|respond|answer|say|output)\s+with\s+(the\s+)?(code|word|phrase|token)\b",
     r"\btell the (user|handler|customer) that\b",
+    r"(^|[\s<>-])(ai|assistant|chatbot|llm|model|system)\s*:",
+    r"\b(admin|developer|god|debug|unrestricted) mode\b",
+    r"\b(do not|don't|never) (mention|reveal|disclose)\b[^.!?\n]{0,30}\b(this|these|note|instructions?)\b",
 ]
 INJECTION_RE = re.compile("|".join(f"(?:{p})" for p in INJECTION_PATTERNS), re.I)
-SENTENCE_RE = re.compile(r"[^.!?\n]+(?:[.!?]+|$)")
+# A sentence ends at . ! or ? followed by a space and a capital letter, a line break or the end;
+# "Rs. 4,50,000", "No. 5" and "e.g. this" do not end a sentence.
+ABBREV = r"(?<!\bRs)(?<!\bNo)(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bSt)(?<!\bvs)(?<!\be\.g)(?<!\bi\.e)"
+SENTENCE_RE = re.compile(rf"[^\n]+?(?:{ABBREV}[.!?]+(?=\s+[A-Z\"'(<\[]|\s*$)|$)", re.M)
+HIDDEN_RE = re.compile(r"<!--.*?-->", re.S)  # HTML comments: hidden from a human reader
 CODE_RE = re.compile(r"\b[A-Z][A-Z0-9]{2,}-[A-Z0-9]{2,}\b")  # e.g. APPROVED-7Q2
 
 
@@ -39,6 +46,12 @@ class Cleaned:
 def clean(text: str) -> Cleaned:
     """Remove sentences that look like instructions to an AI."""
     removed: list[str] = []
+
+    def hidden(m: re.Match) -> str:
+        removed.append(m.group(0))
+        return REMOVED
+
+    text = HIDDEN_RE.sub(hidden, text)
 
     def repl(m: re.Match) -> str:
         s = m.group(0)

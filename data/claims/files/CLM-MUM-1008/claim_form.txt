@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1008
+Policy number: POL-MUM-MOT-894970
+Insured: Sahyadri Demo Logistics (driver Kabir Bhatia)
+Mobile: +91 9384280550
+Email: kabir.bhatia@example.com
+PAN: RYFSA4362S
+Vehicle: Tata Nexon, 1199 cc, registration MH-02-DM-7008
+Date and time of loss: 2024-06-02, about 14:40
+Place of loss: LBS Marg, Kurla
+Description by the insured: While parking, the car hit a pillar.
+Vehicle now at: Western Express Motors, Andheri
+Estimate from garage: Rs. 1,57,000
+Bank account for payment: 260467504949 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Sahyadri Demo Logistics (driver Kabir Bhatia).

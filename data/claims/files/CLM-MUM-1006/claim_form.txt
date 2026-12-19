@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1006
+Policy number: POL-MUM-MOT-604913
+Insured: Zoya Saxena
+Mobile: +91 9763135165
+Email: zoya.saxena@example.com
+PAN: WXZBQ7428N
+Vehicle: Maruti Swift, 1197 cc, registration MH-02-DM-4122
+Date and time of loss: 2024-06-14, about 21:20
+Place of loss: Eastern Freeway
+Description by the insured: My car skidded on a wet road and hit the divider.
+Vehicle now at: Western Express Motors, Andheri
+Estimate from garage: Rs. 44,000
+Bank account for payment: 531210330628 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Zoya Saxena.

@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from .. import conversations
+from .. import claims, conversations
 from ..acl import UserContext, current_user
 from ..llm import get_llm
 from ..policy_qa import handle_policy_message
@@ -44,6 +44,8 @@ async def create_conversation(body: NewConversation, user: UserContext = Depends
     if body.mode != "policy" and not body.claim_id:
         raise HTTPException(422, "Enter a claim ID for claim summaries, status and drafts.")
     claim_id = body.claim_id.strip().upper() if body.claim_id else None
+    if claim_id:
+        await claims.fetch_or_404(user, claim_id)  # the user must be allowed to see the claim
     title = "New conversation" if body.mode == "policy" else f"{body.mode.capitalize()} · {claim_id}"
     return await conversations.create(user.user_id, body.mode, claim_id, title)
 
@@ -66,11 +68,7 @@ async def post_message(conversation_id: uuid.UUID, body: NewMessage, user: UserC
     if conv["mode"] == "policy":
         events = handle_policy_message(user, conversation_id, body.content.strip(), body.as_of, get_llm())
     else:
-        try:
-            from ..claims import handle_claim_message
-        except ImportError:
-            raise HTTPException(501, "Claim features are not available yet.")
-        events = handle_claim_message(user, conv, body.content.strip(), get_llm())
+        events = claims.handle_claim_message(user, conv, body.content.strip(), get_llm())
 
     async def gen():
         async for event, data in events:

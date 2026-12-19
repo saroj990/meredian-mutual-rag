@@ -17,8 +17,12 @@ export type Citation = {
   clause_no: string;
   clause_title?: string;
   title: string;
-  page: number;
+  page: number | null;
   breadcrumb: string;
+  /** policy clause (default), or a claim's record or document */
+  kind?: "policy" | "claim_record" | "claim_document";
+  claim_id?: string;
+  instructions_removed?: number;
 };
 
 export type Source = Omit<Citation, "n"> & { score?: number };
@@ -38,6 +42,23 @@ export type Message = {
   ttft_ms?: number | null;
   latency_ms?: number | null;
   feedback?: { rating: "up" | "down"; reason?: string } | null;
+  cached?: boolean;
+  injection_leak?: boolean;
+};
+
+export type ClaimCard = {
+  claim_id: string;
+  status: string;
+  product_line: string;
+  branch: string;
+  insured: string;
+  date_of_loss: string;
+  amount_claimed: number;
+  amount_approved: number | null;
+  paid: number;
+  policy: { doc_id: string; version: string };
+  handler: string;
+  documents: string[];
 };
 
 export type Conversation = {

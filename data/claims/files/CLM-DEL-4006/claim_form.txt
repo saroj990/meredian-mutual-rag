@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4006
+Policy number: POL-DEL-HLT-261877
+Insured person: Ishita Sethi
+Mobile: +91 9625944909
+Email: ishita.sethi@example.com
+PAN: ACNSQ8355H
+Hospital: Capital Demo Hospital, Saket
+Admission: 2025-04-09 for 2 days
+Diagnosis: Pneumonia
+Amount claimed: Rs. 1,54,000 (hospital bill Rs. 1,30,900, pre- and post-hospitalisation Rs. 23,100)
+Room category: general ward
+Bank account for payment: 219327536739 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Ishita Sethi.

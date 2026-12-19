@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3002
+Policy number: POL-MUM-HLT-292002
+Insured person: Kiara Naik
+Mobile: +91 9654867725
+Email: kiara.naik@example.com
+PAN: PSETE9577S
+Hospital: Seaview Demo Hospital, Bandra
+Admission: 2025-03-16 for 5 days
+Diagnosis: Acute appendicitis
+Amount claimed: Rs. 3,00,000 (hospital bill Rs. 2,55,000, pre- and post-hospitalisation Rs. 45,000)
+Room category: general ward
+Bank account for payment: 952293846700 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Kiara Naik.

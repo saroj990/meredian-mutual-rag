@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1001
+Policy number: POL-MUM-MOT-554710
+Insured: Advait Bhatia
+Mobile: +91 9981836553
+Email: advait.bhatia@example.com
+PAN: TDMUB9313G
+Vehicle: Honda City, 1498 cc, registration MH-02-DM-7955
+Date and time of loss: 2024-10-30, about 10:20
+Place of loss: LBS Marg, Kurla
+Description by the insured: My car was hit by a truck on the Eastern Freeway and the front was badly damaged. The truck driver ran away. I filed an FIR at Chembur police station.
+Vehicle now at: Western Express Motors, Andheri
+Estimate from garage: Rs. 86,000
+Bank account for payment: 194650323160 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Advait Bhatia.

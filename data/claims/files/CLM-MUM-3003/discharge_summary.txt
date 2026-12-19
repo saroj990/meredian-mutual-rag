@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Ananya Deshmukh
+Hospital: Powai Demo Multispeciality, Powai
+Admitted: 2024-09-24  Discharged: 2024-09-27
+Diagnosis: Fracture of left forearm
+Treatment: IV antibiotics and supportive care.
+Condition at discharge: stable. Review after 7 days.

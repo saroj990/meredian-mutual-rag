@@ -85,11 +85,9 @@ app.include_router(ingest.router)
 _startup_hooks.extend(ingest.startup_hooks)
 _shutdown_hooks.extend(ingest.shutdown_hooks)
 
-try:
-    from .routes import claims  # noqa: E402
-    app.include_router(claims.router)
-except ImportError:  # claims features are optional
-    pass
+from .routes import claims  # noqa: E402
+
+app.include_router(claims.router)
 
 
 # ---------- React build ----------

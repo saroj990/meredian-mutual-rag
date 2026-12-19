@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1007
+Policy number: POL-MUM-MOT-255766
+Insured: Ananya Saxena
+Mobile: +91 9708579269
+Email: ananya.saxena@example.com
+PAN: ETDMV1417C
+Vehicle: Tata Nexon, 1199 cc, registration MH-02-DM-3012
+Date and time of loss: 2025-02-12, about 22:55
+Place of loss: Eastern Freeway
+Description by the insured: The car was hit while I was driving a passenger booked on a ride-hailing app.
+Vehicle now at: Western Express Motors, Andheri
+Estimate from garage: Rs. 1,14,000
+Bank account for payment: 331388495671 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Ananya Saxena.

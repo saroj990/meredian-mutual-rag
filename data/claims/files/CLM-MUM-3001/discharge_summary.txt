@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Aarav Kulkarni
+Hospital: Powai Demo Multispeciality, Powai
+Admitted: 2025-04-17  Discharged: 2025-04-20
+Diagnosis: Acute appendicitis
+Treatment: IV antibiotics and supportive care.
+Condition at discharge: stable. Review after 7 days.

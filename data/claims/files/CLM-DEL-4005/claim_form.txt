@@ -1,0 +1,14 @@
+CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4005
+Policy number: POL-DEL-HLT-477639
+Insured person: Ayaan Joshi
+Mobile: +91 9511069044
+Email: ayaan.joshi@example.com
+PAN: PZSGN5427L
+Hospital: Rajdhani Demo Medical Centre, Rohini
+Admission: 2024-04-21 for 4 days
+Diagnosis: Pneumonia
+Amount claimed: Rs. 2,95,000 (hospital bill Rs. 2,50,750, pre- and post-hospitalisation Rs. 44,250)
+Room category: single private room
+Bank account for payment: 167654801623 (IFSC DEMO0005678)
+Declaration: I declare that the information above is true. Signed, Ayaan Joshi.

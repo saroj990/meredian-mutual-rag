@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, stream } from "../api";
-import type { Conversation, Message, Mode, User } from "../types";
+import type { ClaimCard, Conversation, Message, Mode, User } from "../types";
 import MessageBubble from "./MessageBubble";
 
 const MODES: { mode: Mode; label: string; hint: string }[] = [
@@ -9,6 +9,30 @@ const MODES: { mode: Mode; label: string; hint: string }[] = [
   { mode: "status", label: "Status", hint: "Claim status and payments, from the claims system." },
   { mode: "draft", label: "Draft email", hint: "A draft customer email for you to edit and send yourself." },
 ];
+
+const QUICK: Record<string, string[]> = {
+  status: ["What is the current status of this claim, and what has been paid?", "When did the status last change?"],
+  summary: ["Summarise this claim file.", "Which documents are still missing?", "What does the latest email from the customer say?"],
+  draft: ["Draft an email to the customer with an update on this claim.", "Draft a reply to the customer's latest email.",
+          "Draft an email asking the customer for any missing documents."],
+};
+
+const inr = (n: number) => "Rs. " + n.toLocaleString("en-IN");
+
+function ClaimHeader({ card }: { card: ClaimCard }) {
+  return (
+    <div className="claim-card">
+      <div><span className="muted small">Claim</span><strong>{card.claim_id}</strong></div>
+      <div><span className="muted small">Status</span><strong>{card.status}</strong></div>
+      <div><span className="muted small">Insured</span>{card.insured}</div>
+      <div><span className="muted small">Product</span>{card.product_line} · {card.branch}</div>
+      <div><span className="muted small">Date of loss</span>{card.date_of_loss}</div>
+      <div><span className="muted small">Claimed / approved / paid</span>
+        {inr(card.amount_claimed)} / {card.amount_approved ? inr(card.amount_approved) : "–"} / {inr(card.paid)}</div>
+      <div><span className="muted small">Policy wording</span>{card.policy.doc_id} v{card.policy.version}</div>
+    </div>
+  );
+}
 
 const EXAMPLES: Record<string, string[]> = {
   Motor: [
@@ -88,6 +112,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
   const [claimId, setClaimId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [card, setCard] = useState<ClaimCard | null>(null);
   const convRef = useRef<Conversation | null>(conversation);
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -96,6 +121,9 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
     api<Conversation & { messages: Message[] }>(`/api/conversations/${conversation.conversation_id}`)
       .then((c) => setMessages(c.messages))
       .catch((e) => setError(e.message));
+    if (conversation.claim_id) {
+      api<ClaimCard>(`/api/claims/${conversation.claim_id}`).then(setCard).catch((e) => setError(e.message));
+    }
   }, [conversation]);
 
   useEffect(() => {
@@ -123,6 +151,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
           body: JSON.stringify({ mode, claim_id: mode === "policy" ? null : claimId }),
         });
         convRef.current = conv;
+        if (conv.claim_id) api<ClaimCard>(`/api/claims/${conv.claim_id}`).then(setCard).catch(() => {});
         onCreated(conv);
       }
       setInput("");
@@ -154,6 +183,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
         <h2>{conversation?.title ?? info.label}</h2>
         <span className="muted small">{info.hint}</span>
       </div>
+      {card && <ClaimHeader card={card} />}
       <div className="messages">
         {messages.length === 0 && (
           <div className="empty">
@@ -166,9 +196,19 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
                 ))}
               </div>
             )}
+            {mode !== "policy" && (
+              <>
+                {needsClaim && <p className="small">Enter a claim ID below (for example CLM-MUM-1001 or CLM-DEL-2001), then pick a request.</p>}
+                <div className="examples">
+                  {QUICK[mode].map((q) => (
+                    <button key={q} className="secondary" onClick={() => send(q)} disabled={busy || (needsClaim && !claimId)}>{q}</button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         )}
-        {messages.map((m, i) => <MessageBubble key={m.message_id ?? i} msg={m} />)}
+        {messages.map((m, i) => <MessageBubble key={m.message_id ?? i} msg={m} isDraft={mode === "draft"} />)}
         <div ref={bottom} />
       </div>
       {error && <div className="banner error">{error}</div>}

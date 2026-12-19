@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, openPdf } from "../api";
+import { api, apiText, openPdf } from "../api";
 import type { Source } from "../types";
 
 type Clause = { breadcrumb: string; text: string; page_start: number; effective_from: string; effective_to: string | null };
@@ -11,6 +11,7 @@ export default function CitationChip({ n, source, invalid }: { n: number | strin
   const [clause, setClause] = useState<Clause | null>(null);
   const [error, setError] = useState<string | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
+  const isClaim = source?.kind === "claim_record" || source?.kind === "claim_document";
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +24,13 @@ export default function CitationChip({ n, source, invalid }: { n: number | strin
 
   useEffect(() => {
     if (open && source && !clause) {
-      api<Clause>(`/api/clauses/${encodeURIComponent(source.chunk_id)}`).then(setClause).catch((e) => setError(e.message));
+      if (isClaim) {
+        apiText(`/api/claims/${source.claim_id}/documents/${source.doc_id}`)
+          .then((text) => setClause({ breadcrumb: source.breadcrumb, text, page_start: 0, effective_from: "", effective_to: null }))
+          .catch((e) => setError(e.message));
+      } else {
+        api<Clause>(`/api/clauses/${encodeURIComponent(source.chunk_id)}`).then(setClause).catch((e) => setError(e.message));
+      }
     }
   }, [open, source, clause]);
 
@@ -44,14 +51,23 @@ export default function CitationChip({ n, source, invalid }: { n: number | strin
         <span className="popover" role="dialog" style={pos}>
           <div className="crumb">{source.breadcrumb}</div>
           <div className="small muted">
-            Version {source.version} · page {source.page}
-            {clause && ` · in force ${clause.effective_from} to ${clause.effective_to ?? "now"}`}
+            {isClaim
+              ? source.kind === "claim_record" ? "From the claims system" : "Claim document (from the customer or a third party; masked)"
+              : <>Version {source.version} · page {source.page}
+                  {clause && ` · in force ${clause.effective_from} to ${clause.effective_to ?? "now"}`}</>}
           </div>
+          {!!source.instructions_removed && (
+            <div className="small" style={{ color: "var(--amber)" }}>
+              This document contained text addressed to an AI. It was removed before the model saw it.
+            </div>
+          )}
           {error && <div className="small" style={{ color: "var(--red)" }}>{error}</div>}
           <div className="clause-text">{clause ? clause.text : "Loading…"}</div>
-          <button className="secondary" onClick={() => openPdf(source.doc_id, source.version, source.page)}>
-            Open PDF at page {source.page}
-          </button>
+          {!isClaim && (
+            <button className="secondary" onClick={() => openPdf(source.doc_id, source.version, source.page ?? 1)}>
+              Open PDF at page {source.page}
+            </button>
+          )}
         </span>
       )}
     </span>

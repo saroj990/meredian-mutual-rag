@@ -21,12 +21,24 @@ function linkLabels(text: string): string {
   );
 }
 
-export default function MessageBubble({ msg }: { msg: Message }) {
+export default function MessageBubble({ msg, isDraft = false }: { msg: Message; isDraft?: boolean }) {
   if (msg.role === "user") return <div className="bubble user">{msg.content}</div>;
-  return <AssistantBubble msg={msg} />;
+  return <AssistantBubble msg={msg} isDraft={isDraft} />;
 }
 
-function AssistantBubble({ msg }: { msg: Message }) {
+/** Copy a draft email without the citation labels, ready to paste into the email client. */
+function CopyButton({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  async function copy() {
+    const clean = text.replace(LABEL_GROUP, "").replace(/[ \t]+([.,;:])/g, "$1").replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " ").trim();
+    await navigator.clipboard.writeText(clean);
+    setDone(true);
+    setTimeout(() => setDone(false), 1500);
+  }
+  return <button className="link small" onClick={copy}>{done ? "Copied" : "Copy email (without labels)"}</button>;
+}
+
+function AssistantBubble({ msg, isDraft }: { msg: Message; isDraft: boolean }) {
   // Sources: the clauses sent to the model (live), or the saved citations (reopened chat).
   const sources = useMemo(() => {
     const map: Record<string, Source> = {};
@@ -86,8 +98,14 @@ function AssistantBubble({ msg }: { msg: Message }) {
             return (
               <div key={l} className="source">
                 <span className="n">[{numbering[l]}]</span>
-                <span className="crumb">{s.breadcrumb} <span className="muted">· v{s.version} · p. {s.page}</span></span>
-                <button className="link small" onClick={() => openPdf(s.doc_id, s.version, s.page)}>Open PDF</button>
+                <span className="crumb">
+                  {s.breadcrumb}
+                  {(!s.kind || s.kind === "policy") && <span className="muted"> · v{s.version} · p. {s.page}</span>}
+                  {!!s.instructions_removed && <span className="pill warn" title="Text addressed to an AI was removed from this document"> instructions removed</span>}
+                </span>
+                {(!s.kind || s.kind === "policy") && (
+                  <button className="link small" onClick={() => openPdf(s.doc_id, s.version, s.page ?? 1)}>Open PDF</button>
+                )}
               </div>
             );
           })}
@@ -100,6 +118,8 @@ function AssistantBubble({ msg }: { msg: Message }) {
           {msg.latency_ms != null && (
             <span>{msg.ttft_ms != null && `first words ${(msg.ttft_ms / 1000).toFixed(1)} s · `}total {(msg.latency_ms / 1000).toFixed(1)} s</span>
           )}
+          {msg.cached && <span title="Same claim documents as last time, so the saved summary was reused">from cache</span>}
+          {isDraft && status !== "refused" && <CopyButton text={msg.content} />}
           {msg.message_id && status !== "error" && <FeedbackButtons msg={msg} />}
         </div>
       )}

@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1009
+Policy number: POL-MUM-MOT-826161
+Insured: Saanvi Pillai
+Mobile: +91 9314660300
+Email: saanvi.pillai@example.com
+PAN: SRMZA1457J
+Vehicle: Maruti Swift, 1197 cc, registration MH-02-DM-6726
+Date and time of loss: 2024-01-10, about 14:05
+Place of loss: LBS Marg, Kurla
+Description by the insured: Another car hit my car from behind at a signal.
+Vehicle now at: Harbour Line Auto Works, Vashi
+Estimate from garage: Rs. 67,000
+Bank account for payment: 385496097165 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Saanvi Pillai.

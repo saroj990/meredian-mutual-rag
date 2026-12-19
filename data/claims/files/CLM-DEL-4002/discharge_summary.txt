@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Aarav Menon
+Hospital: Rajdhani Demo Medical Centre, Rohini
+Admitted: 2024-08-18  Discharged: 2024-08-23
+Diagnosis: Dengue fever
+Treatment: IV antibiotics and supportive care.
+Condition at discharge: stable. Review after 7 days.

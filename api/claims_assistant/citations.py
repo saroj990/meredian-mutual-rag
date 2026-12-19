@@ -71,6 +71,7 @@ def citation_records(used: list[str], label_map: dict[str, dict]) -> list[dict]:
             "label": label, "n": n, "chunk_id": h["chunk_id"], "doc_id": h["doc_id"], "version": h["version"],
             "clause_no": h["clause_no"], "clause_title": h.get("clause_title"), "title": h["title"],
             "page": h["page"], "breadcrumb": h["breadcrumb"],
+            **{k: h[k] for k in ("kind", "claim_id", "instructions_removed") if h.get(k)},
         })
     return records
 

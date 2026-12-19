@@ -380,50 +380,49 @@ In `data/sample_policies/edge_cases/`:
 ```
 meridian-mutual/
 ├── design/                     # design doc + this plan
-├── docker-compose.yml
-├── Dockerfile                  # multi-stage: build web/, then Python app
-├── Makefile                    # up, down, dev, ingest, eval, reset, check-ollama
-├── .env.example
+├── docker-compose.yml          # postgres, app, claims-api
+├── Dockerfile                  # multi-stage: build web/, then Python app (also runs the mock claims API)
+├── Makefile                    # up, down, dev, ingest, test, eval, reset, check-ollama
 ├── api/
 │   ├── pyproject.toml
-│   └── claims_assistant/
-│       ├── main.py             # FastAPI app, routes, SSE, serves React build
-│       ├── config.py
-│       ├── llm.py              # Ollama client (chat, stream, embed)
-│       ├── acl.py              # UserContext from users.yaml; filter builders
-│       ├── ingestion/
-│       │   ├── pipeline.py     # stages: validate → extract → clauses → embed → index
-│       │   ├── clause_parser.py
-│       │   ├── jobs.py         # jobs + items, progress updates, retry, restart recovery
-│       │   ├── worker.py       # in-process queue, one document at a time
-│       │   └── cli.py          # make ingest (bulk, same pipeline)
-│       ├── retrieve.py         # full-text + vector search, RRF, access filter, gate
-│       ├── policy_qa.py        # prompt, streaming answer
-│       ├── citations.py        # labels, check after streaming, citation records
-│       ├── conversations.py    # conversations + messages, history for the prompt
-│       ├── claims.py           # HTTP client for the claims API; status, summary, draft
-│       ├── safety.py           # PII masking, untrusted-content wrapping
-│       ├── audit.py            # insert audit row
-│       └── db.py               # schema + connection
-├── mock_claims_api/            # FastAPI mock of the on-premises claims API
-│   └── main.py                 # /claims/{id}, /payments, /documents; service key + acting-user check
+│   ├── claims_assistant/
+│   │   ├── main.py             # FastAPI app, routers, serves the React build
+│   │   ├── config.py
+│   │   ├── db.py               # connection pool (pgvector registered)
+│   │   ├── llm.py              # Ollama client (chat, stream, embed)
+│   │   ├── acl.py              # UserContext from users.yaml; SQL filter builder
+│   │   ├── ingestion/
+│   │   │   ├── pipeline.py     # stages: validate → extract → clauses → embed → index
+│   │   │   ├── clause_parser.py
+│   │   │   ├── metadata.py     # metadata checks and suggestions from the PDF
+│   │   │   ├── jobs.py         # jobs + items, progress updates, retry, restart recovery
+│   │   │   ├── worker.py       # in-process queue, one document at a time
+│   │   │   └── cli.py          # make ingest (bulk, same pipeline)
+│   │   ├── retrieve.py         # full-text + vector search, RRF, access filter, versions, gate
+│   │   ├── policy_qa.py        # policy prompt, streamed answer, checks, audit
+│   │   ├── citations.py        # labels, check after streaming, citation records
+│   │   ├── guard.py            # removes instructions to an AI from untrusted text; leak check
+│   │   ├── claims.py           # claims API client (3 access checks), PII masking, status/summary/draft
+│   │   ├── conversations.py    # conversations + messages, history for the prompt
+│   │   ├── audit.py            # insert audit row
+│   │   ├── oplog.py            # allow-list operational log (no question or answer text)
+│   │   ├── sse.py
+│   │   └── routes/             # chat, documents, ingest, claims
+│   ├── mock_claims_api/
+│   │   └── main.py             # /claims/{id}, /payments, /documents; service key + acting-user check
+│   └── tests/                  # pytest, with a fake LLM
 ├── web/                        # React (Vite + TypeScript)
-│   ├── package.json
 │   └── src/
-│       ├── App.tsx             # layout: user picker, mode selector, sidebar, chat
-│       ├── api.ts              # REST calls + SSE stream reader
+│       ├── App.tsx             # top bar, user picker, pages
+│       ├── api.ts              # REST calls, SSE stream reader, open PDF
+│       ├── types.ts
 │       ├── components/
-│       │   ├── ConversationList.tsx
-│       │   ├── ChatView.tsx
-│       │   ├── MessageBubble.tsx    # markdown + citation chips + status banner
-│       │   ├── CitationChip.tsx     # popover with clause text, Open PDF
-│       │   ├── SourcesList.tsx
-│       │   ├── DraftEditor.tsx      # Phase 3: editable draft, copy button, no send
-│       │   ├── DocumentsPage.tsx    # upload + progress + library
+│       │   ├── AssistantPage.tsx    # conversation list, modes, chat view, claim card
+│       │   ├── MessageBubble.tsx    # markdown + citation chips + sources + status + copy email
+│       │   ├── CitationChip.tsx     # popover with clause or claim document, Open PDF
+│       │   ├── DocumentsPage.tsx    # upload + progress + library + chunk viewer
 │       │   ├── UploadForm.tsx       # drag-and-drop, metadata row per file
-│       │   ├── JobProgress.tsx      # overall bar, per-document stage stepper, Retry
-│       │   ├── DocumentLibrary.tsx
-│       │   └── ChunkViewer.tsx      # side panel: clauses of one document
+│       │   └── JobProgress.tsx      # overall bar, per-document stage stepper, Retry
 │       └── styles.css
 ├── data/
 │   ├── sample_policies/        # PREREQUISITE: the 10 documents to upload (Section 7)
@@ -431,11 +430,13 @@ meridian-mutual/
 │   │   ├── generate.py         # Markdown → PDF (PyMuPDF) + edge cases + metadata
 │   │   ├── *.pdf               # the 10 generated PDFs (committed)
 │   │   ├── edge_cases/         # scanned, duplicate, unstructured, invalid
-│   │   ├── metadata.csv        # doc_id, file, product_line, uin, version, effective dates, branch
+│   │   ├── metadata.csv
 │   │   └── answer_key.yaml     # planted facts → document, version, clause
 │   ├── storage/policies/       # where the app keeps uploaded PDFs (not committed)
-│   ├── claims/                 # synthetic claim files (form, survey report, emails)
-│   ├── claims/claims.json      # synthetic claims: status, payments, branch, product line
+│   ├── claims/
+│   │   ├── generate_claims.py  # synthetic claims generator
+│   │   ├── claims.json         # 30 synthetic claims: status, payments, branch, product line
+│   │   └── files/              # claim documents (form, survey/discharge report, emails)
 │   └── users.yaml              # test users: branches[], product_lines[], role
 └── eval/
     ├── golden.yaml             # questions, expected clause IDs, answerable?, user
@@ -444,7 +445,7 @@ meridian-mutual/
 ```
 
 **Libraries:**
-- **API:** FastAPI, uvicorn, `sse-starlette`, `python-multipart` (uploads), PyMuPDF, `markdown` (sample documents only), psycopg + pgvector, httpx, PyYAML.
+- **API:** FastAPI, uvicorn, `python-multipart` (uploads), PyMuPDF, `markdown` (sample documents only), psycopg + pgvector, httpx, PyYAML.
 - **Web:** React, Vite, TypeScript, `react-markdown` (raw HTML off), `@microsoft/fetch-event-source`, `react-dropzone`, a small popover component. No state-management library; plain CSS.
 
 ---

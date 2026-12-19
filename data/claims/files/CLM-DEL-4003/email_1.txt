@@ -1,0 +1,9 @@
+From: arjun.iyer@example.com
+To: health.del@meridian-mutual.example
+Date: 2024-05-12
+Subject: CLM-DEL-4003 bills
+
+Hello,
+I have uploaded the final hospital bill, the pharmacy bills and the discharge summary. Please process my claim soon.
+Thanks,
+Arjun Iyer (+91 9760258959)

@@ -95,10 +95,14 @@ def _version_filter(as_of: date | None) -> tuple[str, dict]:
 
 
 async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | None = None,
-                 top_k: int | None = None) -> Retrieval:
+                 top_k: int | None = None, docs: list[str] | None = None) -> Retrieval:
+    """docs: optional "doc_id:version" list, to search only the policy of one claim."""
     top_k = top_k or settings.top_k
     acl_sql, params = scope_filter(user, "c")
-    ver_sql, ver_params = _version_filter(as_of)
+    if docs is not None:
+        ver_sql, ver_params = "(c.doc_id || ':' || c.version) = ANY(%(docs)s)", {"docs": docs}
+    else:
+        ver_sql, ver_params = _version_filter(as_of)
     params |= ver_params
     params |= {"q": query, "n": settings.candidates, "qvec": await llm.embed_query(query)}
     where = f"d.status = 'active' AND {acl_sql} AND {ver_sql}"

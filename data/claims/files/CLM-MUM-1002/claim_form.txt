@@ -1,0 +1,15 @@
+CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1002
+Policy number: POL-MUM-MOT-289505
+Insured: Ishita Rao
+Mobile: +91 9410965605
+Email: ishita.rao@example.com
+PAN: PETDU6054T
+Vehicle: Hyundai i20, 1197 cc, registration MH-02-DM-4078
+Date and time of loss: 2024-05-04, about 10:05
+Place of loss: LBS Marg, Kurla
+Description by the insured: During heavy rain my car was parked in the society basement, which flooded. I tried to start the car the next morning and it stopped. The engine does not start now.
+Vehicle now at: Harbour Line Auto Works, Vashi
+Estimate from garage: Rs. 1,42,000
+Bank account for payment: 850829545519 (IFSC DEMO0001234)
+Declaration: I declare that the information above is true. Signed, Ishita Rao.

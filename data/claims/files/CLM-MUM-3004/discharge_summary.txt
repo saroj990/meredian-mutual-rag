@@ -1,0 +1,7 @@
+DISCHARGE SUMMARY (SYNTHETIC TEST DATA)
+Patient: Reyansh Joshi
+Hospital: Seaview Demo Hospital, Bandra
+Admitted: 2024-11-26  Discharged: 2024-11-29
+Diagnosis: Gall bladder stones
+Treatment: Medical management and observation.
+Condition at discharge: stable. Review after 7 days.
