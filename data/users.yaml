@@ -1,0 +1,38 @@
+# Test users for the POC. The React app's user picker sends the user ID in the
+# X-User-Id header. This is a stand-in for Entra ID sign-in, not authentication.
+#
+# branches: branch codes the user may see, in addition to documents for ALL branches
+# product_lines: product lines the user may see
+# role: "handler" or "admin" (admins can upload documents)
+
+users:
+  - user_id: mum_motor
+    name: Asha (Mumbai, Motor)
+    branches: [MUM]
+    product_lines: [Motor]
+    role: handler
+  - user_id: mum_health
+    name: Rohan (Mumbai, Health)
+    branches: [MUM]
+    product_lines: [Health]
+    role: handler
+  - user_id: mum_all
+    name: Meera (Mumbai, all products)
+    branches: [MUM]
+    product_lines: [Motor, Health, Home]
+    role: handler
+  - user_id: del_motor
+    name: Vikram (Delhi, Motor)
+    branches: [DEL]
+    product_lines: [Motor]
+    role: handler
+  - user_id: del_health
+    name: Priya (Delhi, Health)
+    branches: [DEL]
+    product_lines: [Health]
+    role: handler
+  - user_id: admin
+    name: Admin (all branches, uploads)
+    branches: [MUM, DEL]
+    product_lines: [Motor, Health, Home]
+    role: admin

@@ -1,0 +1,46 @@
+# Meridian Mutual claims assistant: local POC.
+# Ollama runs on the Mac (not in Docker) so it can use the Apple GPU.
+
+name: meridian
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: meridian
+      POSTGRES_USER: meridian_admin
+      POSTGRES_PASSWORD: meridian_admin_local
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meridian_admin -d meridian"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://meridian_app:meridian_app_local@postgres:5432/meridian
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      CHAT_MODEL: ${CHAT_MODEL:-qwen3:8b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      CLAIMS_API_URL: http://claims-api:8100
+      CLAIMS_API_KEY: ${CLAIMS_API_KEY:-local-service-key}
+    volumes:
+      - ./api:/app/api        # code changes apply on restart without a rebuild
+      - ./data:/app/data
+      - ./eval:/app/eval
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
