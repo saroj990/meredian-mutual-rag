@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, getCurrentUser, setCurrentUser } from "./api";
 import type { User } from "./types";
-import PlainChat from "./components/PlainChat";
+import AssistantPage from "./components/AssistantPage";
 import DocumentsPage from "./components/DocumentsPage";
 
 type Page = "assistant" | "documents";
@@ -61,7 +61,7 @@ export default function App() {
       {error && <div className="banner error">{error}</div>}
       {user && (
         <main className="main" key={user.user_id}>
-          {page === "assistant" && <PlainChat />}
+          {page === "assistant" && <AssistantPage user={user} />}
           {page === "documents" && <DocumentsPage />}
         </main>
       )}

@@ -31,8 +31,8 @@ class Settings:
     # Retrieval
     top_k: int = int(_env("TOP_K", "6"))
     candidates: int = int(_env("CANDIDATES", "20"))
-    # Retrieval gate: the best chunk's cosine similarity must reach this, or a keyword match must exist.
-    gate_min_similarity: float = float(_env("GATE_MIN_SIMILARITY", "0.55"))
+    # Retrieval gate: the best chunk's cosine similarity must reach this, or the model is not called.
+    gate_min_similarity: float = float(_env("GATE_MIN_SIMILARITY", "0.60"))
     history_turns: int = int(_env("HISTORY_TURNS", "3"))
 
     # Uploads

@@ -1,0 +1,161 @@
+"""Hybrid search over policy chunks, always limited to what the user may see.
+
+keyword top-N (Postgres full-text) + vector top-N (pgvector, cosine)
+  → reciprocal rank fusion → top-K
+  → retrieval gate: if nothing is relevant enough, answer "I don't know" without the model.
+
+Version selection:
+  - with a date of loss: the versions in force on that date;
+  - without one: the latest version of each document.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import date, datetime
+
+from .acl import UserContext, scope_filter
+from .config import settings
+from .db import pool
+from .llm import LLMClient
+
+RRF_K = 60
+
+MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+     "november", "december"], start=1)}
+MONTHS.update({k[:3]: v for k, v in list(MONTHS.items())})
+DATE_PATTERNS = [
+    re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"),
+    re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + "|".join(MONTHS) + r")[a-z]*,?\s+(\d{4})\b", re.I),
+    re.compile(r"\b(" + "|".join(MONTHS) + r")[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I),
+]
+
+
+def date_in_text(text: str) -> date | None:
+    """Find a date of loss written in the question, e.g. "on 10 January 2024"."""
+    for i, p in enumerate(DATE_PATTERNS):
+        m = p.search(text)
+        if not m:
+            continue
+        try:
+            if i == 0:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if i == 1:
+                return date(int(m.group(3)), MONTHS[m.group(2).lower()[:3]], int(m.group(1)))
+            return date(int(m.group(3)), MONTHS[m.group(1).lower()[:3]], int(m.group(2)))
+        except ValueError:
+            continue
+    return None
+
+
+@dataclass
+class Hit:
+    chunk_id: str
+    doc_id: str
+    version: str
+    title: str
+    product_line: str
+    branch: str
+    clause_no: str
+    clause_title: str | None
+    breadcrumb: str
+    page_start: int
+    page_end: int
+    text: str
+    effective_from: date
+    effective_to: date | None
+    similarity: float = 0.0
+    vec_rank: int | None = None
+    kw_rank: int | None = None
+    score: float = 0.0
+
+
+@dataclass
+class Retrieval:
+    hits: list[Hit]
+    gate_passed: bool
+    best_similarity: float
+    as_of: date | None
+    searched: list[str] = field(default_factory=list)  # documents in scope, for "here is where I looked"
+
+
+COLUMNS = """c.chunk_id, c.doc_id, c.version, c.title, c.product_line, c.branch, c.clause_no, c.clause_title,
+             c.breadcrumb, c.page_start, c.page_end, c.text, c.effective_from, c.effective_to"""
+
+
+def _version_filter(as_of: date | None) -> tuple[str, dict]:
+    if as_of:
+        return ("(c.effective_from <= %(as_of)s AND (c.effective_to IS NULL OR c.effective_to >= %(as_of)s))",
+                {"as_of": as_of})
+    return ("""(c.doc_id, c.version) IN (
+                 SELECT DISTINCT ON (doc_id) doc_id, version FROM documents
+                 WHERE status = 'active' ORDER BY doc_id, effective_from DESC)""", {})
+
+
+async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | None = None,
+                 top_k: int | None = None) -> Retrieval:
+    top_k = top_k or settings.top_k
+    acl_sql, params = scope_filter(user, "c")
+    ver_sql, ver_params = _version_filter(as_of)
+    params |= ver_params
+    params |= {"q": query, "n": settings.candidates, "qvec": await llm.embed_query(query)}
+    where = f"d.status = 'active' AND {acl_sql} AND {ver_sql}"
+
+    async with pool().connection() as conn:
+        vec_rows = await (await conn.execute(
+            f"""SELECT {COLUMNS}, 1 - (c.embedding <=> %(qvec)s::vector) AS similarity
+                FROM chunks c JOIN documents d USING (doc_id, version)
+                WHERE {where}
+                ORDER BY c.embedding <=> %(qvec)s::vector LIMIT %(n)s""",
+            params,
+        )).fetchall()
+        # Keyword search with OR between words, so natural questions still match.
+        kw_rows = await (await conn.execute(
+            f"""WITH q AS (SELECT to_tsquery('english',
+                              replace(plainto_tsquery('english', %(q)s)::text, '&', '|')) AS tsq)
+                SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq) AS kw
+                FROM chunks c JOIN documents d USING (doc_id, version), q
+                WHERE {where} AND q.tsq::text <> '' AND c.tsv @@ q.tsq
+                ORDER BY kw DESC LIMIT %(n)s""",
+            params,
+        )).fetchall()
+        scope_rows = await (await conn.execute(
+            f"""SELECT DISTINCT c.title, c.version FROM chunks c JOIN documents d USING (doc_id, version)
+                WHERE {where} ORDER BY 1, 2""",
+            {k: v for k, v in params.items() if k not in ("q", "n", "qvec")},
+        )).fetchall()
+
+    hits: dict[str, Hit] = {}
+    for rank, r in enumerate(vec_rows, start=1):
+        h = Hit(**{k: r[k] for k in Hit.__dataclass_fields__ if k in r})
+        h.similarity, h.vec_rank = float(r["similarity"]), rank
+        hits[h.chunk_id] = h
+    for rank, r in enumerate(kw_rows, start=1):
+        h = hits.get(r["chunk_id"])
+        if h is None:
+            h = Hit(**{k: r[k] for k in Hit.__dataclass_fields__ if k in r})
+            hits[h.chunk_id] = h
+        h.kw_rank = rank
+    for h in hits.values():
+        h.score = sum(1 / (RRF_K + r) for r in (h.vec_rank, h.kw_rank) if r)
+
+    ranked = sorted(hits.values(), key=lambda h: h.score, reverse=True)[:top_k]
+    best = max((h.similarity for h in hits.values()), default=0.0)
+    return Retrieval(
+        hits=ranked,
+        gate_passed=bool(ranked) and best >= settings.gate_min_similarity,
+        best_similarity=round(best, 4),
+        as_of=as_of,
+        searched=[f"{r['title']} (v{r['version']})" for r in scope_rows],
+    )
+
+
+def parse_as_of(value: str | None, question: str) -> date | None:
+    if value:
+        try:
+            return datetime.strptime(value, "%Y-%m-%d").date()
+        except ValueError:
+            pass
+    return date_in_text(question)

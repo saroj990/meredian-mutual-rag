@@ -63,11 +63,9 @@ textarea, input, select { font: inherit; }
   background: #eef1f6; color: var(--muted);
 }
 
-/* ---------- Phase 0 plain chat ---------- */
-.plain-chat { max-width: 760px; margin: 24px auto; width: 100%; padding: 0 20px; }
 
 /* ---------- assistant layout ---------- */
-.assistant { display: flex; flex: 1; min-height: 0; }
+.assistant-page { display: flex; flex: 1; min-height: 0; }
 .sidebar {
   width: 270px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
   display: flex; flex-direction: column;
@@ -123,7 +121,7 @@ textarea, input, select { font: inherit; }
 .chip:hover { background: var(--accent); color: #fff; }
 .chip.invalid { background: #fdecea; color: var(--red); }
 .popover {
-  position: absolute; z-index: 20; top: 22px; left: 0; width: 420px; max-height: 320px; overflow-y: auto;
+  position: fixed; z-index: 50; width: min(420px, calc(100vw - 24px)); max-height: 320px; overflow-y: auto;
   background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 8px 24px rgba(20, 40, 75, 0.18); padding: 12px 14px; text-align: left; font-weight: 400;
   font-size: 13px; line-height: 1.45; cursor: default;
@@ -138,7 +136,6 @@ textarea, input, select { font: inherit; }
 .source .crumb { flex: 1; }
 
 .composer { display: flex; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--border); background: var(--panel); align-items: flex-end; }
-.plain-chat .composer { padding: 0; border: 0; background: none; margin-bottom: 16px; }
 .composer textarea {
   flex: 1; resize: none; min-height: 44px; max-height: 160px; padding: 10px 12px;
   border: 1px solid var(--border); border-radius: var(--radius);
