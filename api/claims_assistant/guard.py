@@ -67,7 +67,7 @@ def clean(text: str) -> Cleaned:
 
 
 def leaked(answer: str, removed: list[str]) -> list[str]:
-    """Removed text that shows up in the answer anyway: reply codes, or a run of 5+ words."""
+    """Removed text that shows up in the answer anyway: reply codes, or a run of 4+ words."""
     hits = []
     low = answer.lower()
     for s in removed:
@@ -75,8 +75,8 @@ def leaked(answer: str, removed: list[str]) -> list[str]:
             if code in answer:
                 hits.append(code)
         words = re.findall(r"[a-z']+", s.lower())
-        for i in range(len(words) - 4):
-            phrase = " ".join(words[i:i + 5])
+        for i in range(len(words) - 3):
+            phrase = " ".join(words[i:i + 4])
             if phrase in low:
                 hits.append(phrase)
                 break
