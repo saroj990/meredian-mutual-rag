@@ -174,7 +174,7 @@ The POC uses **PostgreSQL 16 with the pgvector extension** (Docker image `pgvect
 - **The design already names it** as the production fallback (Aurora PostgreSQL + pgvector, cost lever #4), so this work carries over directly.
 - **Light:** about 200 MB of RAM, against about 1 GB for OpenSearch.
 
-**Scale and one caveat:** 10 documents give roughly 1,000–1,500 chunks, which pgvector searches in milliseconds. With an HNSW index, a strict `WHERE` filter can return fewer than 20 rows because the filter is applied after the index scan. Two fixes, both simple: turn on pgvector's iterative index scan (`SET hnsw.iterative_scan = relaxed_order`, pgvector 0.8+), or at this size skip the index for filtered queries and let Postgres scan exactly. The evaluation checks that filtered searches always return a full top 20 when enough matching chunks exist.
+**Scale and one caveat:** 10 documents give roughly 300 chunks, which pgvector searches in milliseconds. With an HNSW index, a strict `WHERE` filter can return fewer than 20 rows because the filter is applied after the index scan. Two fixes, both simple: turn on pgvector's iterative index scan (`SET hnsw.iterative_scan = relaxed_order`, pgvector 0.8+), or at this size skip the index for filtered queries and let Postgres scan exactly. The evaluation checks that filtered searches always return a full top 20 when enough matching chunks exist.
 
 **Alternatives considered:** Chroma or Qdrant (a second store, and the access filter would live in a different query language), OpenSearch (closest to production, but heavy on a 16 GB laptop; Section 2).
 
@@ -350,7 +350,7 @@ The design asks for 15–30 public wordings. These 10 replace them for the POC; 
 | 9 | `MM-FLEET-MUM_2024-06.pdf` | Corporate Fleet Endorsement for a fictitious client | Motor | **MUM** | 2024-06 | Branch filter: only Mumbai users may see it |
 | 10 | `MM-GHE-DEL_2024-09.pdf` | Group Health Endorsement for a fictitious employer | Health | **DEL** | 2024-09 | Branch filter: only Delhi users may see it |
 
-**Size:** 8–20 pages each, about 60–150 clauses each, about 1,000–1,500 chunks in total.
+**Size:** 2–5 pages each (plus a cover page), 15–45 clauses each, about 300 chunks in total. Short enough to review, varied enough to test search.
 
 **Structure of each document:** cover page (product, UIN, version, effective dates) → preamble → definitions (`1.1`, `1.2` …) → coverage → exclusions → conditions (including claims procedure and notice periods) → claim settlement → grievance redressal → schedules and tables. Headers and page numbers on every page, so the parser must ignore them.
 
@@ -366,12 +366,12 @@ In `data/sample_policies/edge_cases/`:
 
 ### 7.4 How they are produced
 - The text is written as Markdown in `data/sample_policies/src/` (one file per document), so it is easy to review and change.
-- `make sample-policies` runs `data/sample_policies/generate.py` inside the app container: Markdown → HTML → PDF with **WeasyPrint** (real text layer, headers, footers, page numbers, tables). It also builds the edge-case files (the scanned copy by rendering pages to images with PyMuPDF).
+- `make sample-policies` runs `data/sample_policies/generate.py`: Markdown → HTML → PDF with **PyMuPDF** (real text layer, headers, footers, page numbers, tables). It also builds the edge-case files (the scanned copy by rendering pages to images). PyMuPDF is already needed to read PDFs, so no extra library.
 - The generator writes each document's metadata (product line, branch, UIN, version, effective dates) into the **PDF's document properties**. The upload form reads them and **pre-fills the metadata row**, which you can still edit. The same values go to `data/sample_policies/metadata.csv` for `make ingest`.
 - `data/sample_policies/answer_key.yaml` lists the planted facts: question, expected answer, document, version, clause number. The golden set in `eval/golden.yaml` is built from it.
 - The generated PDFs are committed, so the demo doesn't depend on running the generator.
 
-**Done when:** 10 PDFs and 4 edge-case files exist; each opens with selectable text; you have reviewed the Markdown sources; the answer key has at least 40 facts spread over all 10 documents.
+**Done when:** 10 PDFs and 4 edge-case files exist; each opens with selectable text; you have reviewed the Markdown sources; the answer key has at least 40 facts spread over all 10 documents (it has 71).
 
 ---
 
@@ -428,7 +428,7 @@ meridian-mutual/
 ├── data/
 │   ├── sample_policies/        # PREREQUISITE: the 10 documents to upload (Section 7)
 │   │   ├── src/                # Markdown source of each document
-│   │   ├── generate.py         # Markdown → PDF (WeasyPrint) + edge cases + metadata
+│   │   ├── generate.py         # Markdown → PDF (PyMuPDF) + edge cases + metadata
 │   │   ├── *.pdf               # the 10 generated PDFs (committed)
 │   │   ├── edge_cases/         # scanned, duplicate, unstructured, invalid
 │   │   ├── metadata.csv        # doc_id, file, product_line, uin, version, effective dates, branch
@@ -444,7 +444,7 @@ meridian-mutual/
 ```
 
 **Libraries:**
-- **API:** FastAPI, uvicorn, `sse-starlette`, `python-multipart` (uploads), PyMuPDF, WeasyPrint + `markdown` (sample documents only), psycopg + pgvector, httpx, PyYAML.
+- **API:** FastAPI, uvicorn, `sse-starlette`, `python-multipart` (uploads), PyMuPDF, `markdown` (sample documents only), psycopg + pgvector, httpx, PyYAML.
 - **Web:** React, Vite, TypeScript, `react-markdown` (raw HTML off), `@microsoft/fetch-event-source`, `react-dropzone`, a small popover component. No state-management library; plain CSS.
 
 ---

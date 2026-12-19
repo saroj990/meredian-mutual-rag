@@ -1,0 +1,560 @@
+# Planted facts in the sample policies: one entry per fact.
+#
+#   question    asked as `user` (see data/users.yaml)
+#   doc_id, version, clause    where the answer is; chunk ID = "{doc_id}:{version}:{clause}"
+#   expect_all  every value must appear in the answer (compared after removing "Rs.", commas and case)
+#   expect_any  at least one value must appear
+#   as_of       optional date of loss; selects the policy version in force on that date
+#   tags        version = version-sensitive, branch = branch-specific document, confusable = similar product exists
+
+# ---------- Private Car Package Policy, 2024-04 (current version) ----------
+- id: pcp24-deductible-small
+  question: What is the compulsory deductible for a private car of 1200 cc under the current private car policy?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.3"
+  expect_all: ["1,500"]
+  user: mum_motor
+  tags: [version]
+- id: pcp24-deductible-large
+  question: What compulsory deductible applies to an own-damage claim on a 2000 cc car?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.3"
+  expect_all: ["2,500"]
+  user: mum_motor
+  tags: [version]
+- id: pcp24-deductible-ev
+  question: What is the compulsory deductible for an electric car?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.3"
+  expect_all: ["1,500"]
+  user: mum_motor
+- id: pcp24-ctl
+  question: When is a private car treated as a constructive total loss?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.5"
+  expect_all: ["75%"]
+  user: mum_motor
+- id: pcp24-towing
+  question: How much does the private car policy pay for towing after an accident?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.6"
+  expect_all: ["2,500"]
+  user: mum_motor
+  tags: [version, confusable]
+- id: pcp24-ev-battery
+  question: How is depreciation applied to the traction battery of an electric car in a partial loss?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.7"
+  expect_all: ["10%", "50%"]
+  user: mum_motor
+- id: pcp24-plastic-depreciation
+  question: What depreciation is deducted on plastic parts replaced in a private car claim?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.4"
+  expect_all: ["50%"]
+  user: mum_motor
+- id: pcp24-glass-depreciation
+  question: Is depreciation deducted on glass parts in a private car claim?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.4"
+  expect_any: ["nil", "no depreciation", "not deducted", "0%"]
+  user: mum_motor
+- id: pcp24-idv-3yrs
+  question: What depreciation is used to fix the IDV of a car that is two and a half years old?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "2.2"
+  expect_all: ["30%"]
+  user: mum_motor
+- id: pcp24-tp-property
+  question: What is the limit for third-party property damage under the private car policy?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "3.2"
+  expect_all: ["7,50,000"]
+  user: mum_motor
+  tags: [confusable]
+- id: pcp24-pa-csi
+  question: What is the capital sum insured for the owner-driver personal accident cover on a private car?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "4.1"
+  expect_all: ["15,00,000"]
+  user: mum_motor
+- id: pcp24-pa-one-limb
+  question: How much personal accident compensation is paid for loss of one limb?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "4.2"
+  expect_all: ["50%"]
+  user: mum_motor
+- id: pcp24-notice
+  question: Within how many days must an accident be reported under the current private car policy?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.1"
+  expect_all: ["14 days"]
+  user: mum_motor
+  tags: [version]
+- id: pcp24-fir
+  question: How quickly must a car theft be reported to the police under the current private car policy?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.2"
+  expect_all: ["24 hours"]
+  user: mum_motor
+  tags: [version]
+- id: pcp24-ncb-3yrs
+  question: What no claim bonus applies after three consecutive claim-free years on a private car?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.4"
+  expect_all: ["35%"]
+  user: mum_motor
+- id: pcp24-ncb-expiry
+  question: Is the no claim bonus kept if the car policy is renewed after it has expired?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.5"
+  expect_all: ["90 days"]
+  user: mum_motor
+- id: pcp24-transfer
+  question: When a car is sold, how long does the buyer have to apply for transfer of the own-damage cover?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.6"
+  expect_all: ["14 days"]
+  user: mum_motor
+- id: pcp24-survey
+  question: How soon must a surveyor be appointed after an own-damage claim is reported on a private car?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "7.1"
+  expect_all: ["24 hours"]
+  user: mum_motor
+  tags: [version]
+- id: pcp24-ride-share
+  question: Is a private car covered while it is used for a ride-hailing platform?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "5.8"
+  expect_any: ["endorsement"]
+  user: mum_motor
+- id: pcp24-tyres
+  question: Are tyres covered under the private car policy?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "5.5"
+  expect_all: ["50%"]
+  user: mum_motor
+- id: pcp24-repairs-without-consent
+  question: Up to what amount can the insured authorise car repairs without the insurer's consent?
+  doc_id: MM-PCP
+  version: "2024-04"
+  clause: "6.3"
+  expect_all: ["5,000"]
+  user: mum_motor
+
+# ---------- Private Car Package Policy, 2023-04 (older version) ----------
+- id: pcp23-deductible-small
+  question: What was the compulsory deductible for a 1200 cc car for an accident on 10 January 2024?
+  doc_id: MM-PCP
+  version: "2023-04"
+  clause: "2.3"
+  expect_all: ["1,000"]
+  user: mum_motor
+  as_of: "2024-01-10"
+  tags: [version]
+- id: pcp23-notice
+  question: For a car accident on 15 August 2023, within how many days did it have to be reported?
+  doc_id: MM-PCP
+  version: "2023-04"
+  clause: "6.1"
+  expect_all: ["7 days"]
+  user: mum_motor
+  as_of: "2023-08-15"
+  tags: [version]
+- id: pcp23-towing
+  question: What towing limit applied to a private car accident on 5 December 2023?
+  doc_id: MM-PCP
+  version: "2023-04"
+  clause: "2.6"
+  expect_all: ["1,500"]
+  user: mum_motor
+  as_of: "2023-12-05"
+  tags: [version]
+- id: pcp23-fir
+  question: For a car stolen on 20 November 2023, within how many hours did the theft have to be reported to the police?
+  doc_id: MM-PCP
+  version: "2023-04"
+  clause: "6.2"
+  expect_all: ["48 hours"]
+  user: mum_motor
+  as_of: "2023-11-20"
+  tags: [version]
+
+# ---------- Two-Wheeler Package Policy ----------
+- id: tw-deductible
+  question: What is the compulsory deductible for a motorcycle own-damage claim?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "2.2"
+  expect_all: ["500"]
+  user: mum_motor
+  tags: [confusable]
+- id: tw-towing
+  question: How much towing does the two-wheeler policy pay after an accident?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "2.5"
+  expect_all: ["750"]
+  user: mum_motor
+  tags: [confusable]
+- id: tw-helmet
+  question: What happens to personal accident compensation for a head injury if the rider was not wearing a helmet?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "4.2"
+  expect_all: ["25%"]
+  user: mum_motor
+- id: tw-pillion
+  question: How much personal accident cover is there for a pillion rider?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "4.3"
+  expect_all: ["1,00,000"]
+  user: mum_motor
+- id: tw-delivery
+  question: Is a scooter covered while it is used for paid food delivery?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "5.6"
+  expect_any: ["endorsement"]
+  user: mum_motor
+- id: tw-tp-property
+  question: What is the third-party property damage limit for a two-wheeler?
+  doc_id: MM-TW
+  version: "2024-01"
+  clause: "3.2"
+  expect_all: ["1,00,000"]
+  user: mum_motor
+  tags: [confusable]
+
+# ---------- Motor Add-on Covers ----------
+- id: mao-zd-claims
+  question: How many claims can be made under the zero depreciation add-on in a policy year?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "A.3"
+  expect_all: ["2"]
+  user: mum_motor
+- id: mao-zd-age
+  question: Up to what vehicle age is the zero depreciation add-on available?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "A.2"
+  expect_all: ["5 years"]
+  user: mum_motor
+- id: mao-rti-age
+  question: Up to what vehicle age can the return to invoice cover be taken?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "C.2"
+  expect_all: ["3 years"]
+  user: mum_motor
+- id: mao-rsa-towing
+  question: How far will roadside assistance tow the car?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "D.1"
+  expect_all: ["50 km"]
+  user: mum_motor
+- id: mao-rsa-fuel
+  question: How much fuel does roadside assistance deliver, and who pays for it?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "D.2"
+  expect_all: ["5 litres"]
+  user: mum_motor
+- id: mao-key
+  question: What is the limit of the key replacement add-on?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "E.1"
+  expect_all: ["25,000"]
+  user: mum_motor
+- id: mao-engine-deductible
+  question: What deductible applies to an engine protect claim?
+  doc_id: MM-MAO
+  version: "2024-04"
+  clause: "B.2"
+  expect_all: ["5%", "1,000"]
+  user: mum_motor
+
+# ---------- Commercial Vehicle Package Policy ----------
+- id: cvg-deductible-heavy
+  question: What compulsory deductible applies to a truck with a gross vehicle weight of 12,000 kg?
+  doc_id: MM-CVG
+  version: "2024-04"
+  clause: "5"
+  expect_all: ["3,000"]
+  user: mum_motor
+- id: cvg-overloading
+  question: Is an own-damage claim paid if the goods vehicle was overloaded?
+  doc_id: MM-CVG
+  version: "2024-04"
+  clause: "EXCL-d"
+  expect_all: ["10%"]
+  user: mum_motor
+- id: cvg-goods
+  question: Does the commercial vehicle policy cover the goods carried in the truck?
+  doc_id: MM-CVG
+  version: "2024-04"
+  clause: "7"
+  expect_any: ["goods-in-transit", "goods in transit", "marine"]
+  user: mum_motor
+- id: cvg-paid-driver
+  question: What is the personal accident sum insured for a paid driver of a goods vehicle?
+  doc_id: MM-CVG
+  version: "2024-04"
+  clause: "6"
+  expect_all: ["2,00,000"]
+  user: mum_motor
+- id: cvg-towing
+  question: What is the towing limit for a goods carrying vehicle?
+  doc_id: MM-CVG
+  version: "2024-04"
+  clause: "8"
+  expect_all: ["7,500"]
+  user: mum_motor
+  tags: [confusable]
+
+# ---------- Individual Health Insurance Policy ----------
+- id: ihi-room-rent
+  question: What is the room rent limit under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "2.2"
+  expect_all: ["1%"]
+  user: del_health
+  tags: [confusable]
+- id: ihi-pre-post
+  question: For how many days before and after hospitalisation are expenses covered under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "2.3"
+  expect_all: ["30 days", "60 days"]
+  user: del_health
+  tags: [confusable]
+- id: ihi-cataract
+  question: What is the limit for cataract surgery under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "2.7"
+  expect_all: ["40,000"]
+  user: del_health
+- id: ihi-ped
+  question: What is the waiting period for pre-existing diseases under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "3.3"
+  expect_all: ["36 months"]
+  user: del_health
+  tags: [confusable]
+- id: ihi-specified
+  question: After how long is hernia surgery covered under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "3.2"
+  expect_all: ["24 months"]
+  user: del_health
+- id: ihi-copay
+  question: Is there a co-payment for older people under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "5.1"
+  expect_all: ["20%", "61"]
+  user: del_health
+- id: ihi-cashless-planned
+  question: How early must a cashless request be sent for a planned admission under the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "6.1"
+  expect_all: ["48 hours"]
+  user: del_health
+  tags: [confusable]
+- id: ihi-maternity
+  question: Does the individual health policy cover childbirth expenses?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "4.2"
+  expect_any: ["not covered", "excluded", "not pay", "does not cover", "no,"]
+  user: del_health
+  tags: [confusable]
+- id: ihi-cumulative-bonus
+  question: How does the cumulative bonus work in the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "2.8"
+  expect_all: ["10%", "50%"]
+  user: del_health
+- id: ihi-ambulance
+  question: What is the road ambulance limit in the individual health policy?
+  doc_id: MM-IHI
+  version: "2024-07"
+  clause: "2.5"
+  expect_all: ["2,000"]
+  user: del_health
+  tags: [confusable]
+
+# ---------- Family Floater Health Policy ----------
+- id: ffh-maternity
+  question: What are the maternity limits under the family floater policy?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "2.7"
+  expect_all: ["50,000", "75,000"]
+  user: del_health
+- id: ffh-ped
+  question: What is the waiting period for pre-existing diseases under the family floater policy?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "3.3"
+  expect_all: ["48 months"]
+  user: del_health
+  tags: [confusable]
+- id: ffh-restore
+  question: Does the family floater policy restore the sum insured once it is used up?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "2.6"
+  expect_all: ["100%"]
+  user: del_health
+- id: ffh-child-age
+  question: Up to what age can a child stay on the family floater policy?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "1.2"
+  expect_all: ["25"]
+  user: del_health
+- id: ffh-room-rent
+  question: Is there a room rent limit under the family floater policy with a sum insured of 15 lakh?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "2.2"
+  expect_any: ["no limit", "not limited", "no room rent limit"]
+  user: del_health
+  tags: [confusable]
+- id: ffh-post-hosp
+  question: How many days of post-hospitalisation expenses does the family floater policy cover?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "2.3"
+  expect_all: ["90 days"]
+  user: del_health
+  tags: [confusable]
+- id: ffh-cashless-planned
+  question: How early must pre-authorisation reach the insurer for a planned admission under the family floater policy?
+  doc_id: MM-FFH
+  version: "2024-07"
+  clause: "5.1"
+  expect_all: ["72 hours"]
+  user: del_health
+  tags: [confusable]
+
+# ---------- Home Insurance Policy ----------
+- id: home-jewellery
+  question: How much cover is there for jewellery under the home policy?
+  doc_id: MM-HOME
+  version: "2023-10"
+  clause: "II.3"
+  expect_all: ["20%", "1,00,000"]
+  user: mum_all
+- id: home-unoccupied
+  question: Is burglary covered if the house was left empty for six weeks?
+  doc_id: MM-HOME
+  version: "2023-10"
+  clause: "III.2"
+  expect_all: ["30"]
+  user: mum_all
+- id: home-alt-accommodation
+  question: For how long does the home policy pay rent for alternative accommodation?
+  doc_id: MM-HOME
+  version: "2023-10"
+  clause: "I.4"
+  expect_all: ["12 months"]
+  user: mum_all
+- id: home-earthquake-excess
+  question: What excess applies to an earthquake claim under the home policy?
+  doc_id: MM-HOME
+  version: "2023-10"
+  clause: "III.6"
+  expect_all: ["5%", "10,000"]
+  user: mum_all
+- id: home-cash
+  question: How much cash stolen in a burglary is covered under the home policy?
+  doc_id: MM-HOME
+  version: "2023-10"
+  clause: "II.5"
+  expect_all: ["10,000"]
+  user: mum_all
+
+# ---------- Mumbai-only fleet endorsement ----------
+- id: fleet-deductible
+  question: What deductible applies to own-damage claims for the Sahyadri Demo Logistics fleet?
+  doc_id: MM-FLEET-MUM
+  version: "2024-06"
+  clause: "E.2"
+  expect_all: ["5,000"]
+  user: mum_motor
+  tags: [branch]
+- id: fleet-notice
+  question: How long does Sahyadri Demo Logistics have to report an accident?
+  doc_id: MM-FLEET-MUM
+  version: "2024-06"
+  clause: "E.3"
+  expect_all: ["30 days"]
+  user: mum_motor
+  tags: [branch]
+- id: fleet-young-drivers
+  question: Are Sahyadri Demo Logistics vehicles covered when driven by a 19-year-old?
+  doc_id: MM-FLEET-MUM
+  version: "2024-06"
+  clause: "E.5"
+  expect_all: ["21"]
+  user: mum_motor
+  tags: [branch]
+
+# ---------- Delhi-only group health endorsement ----------
+- id: ghe-maternity
+  question: Is maternity covered from day one for Yamuna Demo Textiles employees, and up to what amount?
+  doc_id: MM-GHE-DEL
+  version: "2024-09"
+  clause: "E.5"
+  expect_all: ["60,000"]
+  user: del_health
+  tags: [branch]
+- id: ghe-parents
+  question: What co-payment applies to claims for parents under the Yamuna Demo Textiles group health cover?
+  doc_id: MM-GHE-DEL
+  version: "2024-09"
+  clause: "E.6"
+  expect_all: ["20%"]
+  user: del_health
+  tags: [branch]
+- id: ghe-room-rent
+  question: What is the room rent limit for Yamuna Demo Textiles employees?
+  doc_id: MM-GHE-DEL
+  version: "2024-09"
+  clause: "E.7"
+  expect_all: ["5,000"]
+  user: del_health
+  tags: [branch]
