@@ -51,6 +51,10 @@ export default function AssistantPage({ user }: { user: User }) {
   const [convs, setConvs] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("policy");
+  // Identifies the chat view. It changes when the user opens or starts a conversation, but not
+  // when the first question creates one, so the answer being streamed stays on screen.
+  const [chatKey, setChatKey] = useState("new-policy-0");
+  const newChat = (m: Mode) => setChatKey(`new-${m}-${Date.now()}`);
 
   const loadList = useCallback(() => {
     api<Conversation[]>("/api/conversations").then(setConvs).catch(() => {});
@@ -62,7 +66,7 @@ export default function AssistantPage({ user }: { user: User }) {
   async function remove(id: string) {
     if (!window.confirm("Delete this conversation? Its audit record is kept.")) return;
     await api(`/api/conversations/${id}`, { method: "DELETE" });
-    if (activeId === id) setActiveId(null);
+    if (activeId === id) { setActiveId(null); newChat(mode); }
     loadList();
   }
 
@@ -73,18 +77,18 @@ export default function AssistantPage({ user }: { user: User }) {
           <div className="mode-select">
             {MODES.map((m) => (
               <button key={m.mode} className={mode === m.mode && !active ? "active" : ""} title={m.hint}
-                onClick={() => { setMode(m.mode); setActiveId(null); }}>
+                onClick={() => { setMode(m.mode); setActiveId(null); newChat(m.mode); }}>
                 {m.label}
               </button>
             ))}
           </div>
-          <button className="primary" onClick={() => setActiveId(null)}>+ New conversation</button>
+          <button className="primary" onClick={() => { setActiveId(null); newChat(mode); }}>+ New conversation</button>
         </div>
         <div className="conv-list">
           {convs.length === 0 && <p className="muted small" style={{ padding: 8 }}>No conversations yet.</p>}
           {convs.map((c) => (
             <div key={c.conversation_id} className={`conv-item ${c.conversation_id === activeId ? "active" : ""}`}
-              onClick={() => { setActiveId(c.conversation_id); setMode(c.mode); }}>
+              onClick={() => { setActiveId(c.conversation_id); setMode(c.mode); setChatKey(c.conversation_id); }}>
               <span className="pill">{MODES.find((m) => m.mode === c.mode)?.label.split(" ")[0]}</span>
               <span className="title" title={c.title}>{c.title}</span>
               <button className="delete" title="Delete" onClick={(e) => { e.stopPropagation(); remove(c.conversation_id); }}>✕</button>
@@ -92,7 +96,7 @@ export default function AssistantPage({ user }: { user: User }) {
           ))}
         </div>
       </aside>
-      <ChatView key={activeId ?? `new-${mode}`} user={user} conversation={active} mode={active?.mode ?? mode}
+      <ChatView key={chatKey} user={user} conversation={active} mode={active?.mode ?? mode}
         onCreated={(c) => { setConvs((p) => [c, ...p]); setActiveId(c.conversation_id); }}
         onActivity={loadList} />
     </div>
@@ -114,17 +118,18 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
   const [error, setError] = useState<string | null>(null);
   const [card, setCard] = useState<ClaimCard | null>(null);
   const convRef = useRef<Conversation | null>(conversation);
+  const createdHere = useRef(false); // this view created the conversation, so its messages are already on screen
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!conversation) return;
+    if (!conversation || createdHere.current) return;
     api<Conversation & { messages: Message[] }>(`/api/conversations/${conversation.conversation_id}`)
       .then((c) => setMessages(c.messages))
       .catch((e) => setError(e.message));
     if (conversation.claim_id) {
       api<ClaimCard>(`/api/claims/${conversation.claim_id}`).then(setCard).catch((e) => setError(e.message));
     }
-  }, [conversation]);
+  }, [conversation?.conversation_id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
@@ -151,6 +156,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
           body: JSON.stringify({ mode, claim_id: mode === "policy" ? null : claimId }),
         });
         convRef.current = conv;
+        createdHere.current = true;
         if (conv.claim_id) api<ClaimCard>(`/api/claims/${conv.claim_id}`).then(setCard).catch(() => {});
         onCreated(conv);
       }
@@ -208,7 +214,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
             )}
           </div>
         )}
-        {messages.map((m, i) => <MessageBubble key={m.message_id ?? i} msg={m} isDraft={mode === "draft"} />)}
+        {messages.map((m, i) => <MessageBubble key={m.message_id ?? i} msg={m} isDraft={mode === "draft"} mode={mode} />)}
         <div ref={bottom} />
       </div>
       {error && <div className="banner error">{error}</div>}
@@ -229,7 +235,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
           placeholder={needsClaim && !claimId ? "Enter a claim ID first" : "Ask a question (Enter to send, Shift+Enter for a new line)"}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} />
         <button className="primary" onClick={() => send()} disabled={busy || !input.trim() || (needsClaim && !claimId)}>
-          {busy ? "…" : "Send"}
+          {busy ? <><span className="spinner light" aria-hidden="true" /> Working…</> : "Send"}
         </button>
       </div>
     </section>

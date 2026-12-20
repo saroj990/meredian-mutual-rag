@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { api, openPdf } from "../api";
 import type { Message, Source } from "../types";
@@ -21,9 +21,33 @@ function linkLabels(text: string): string {
   );
 }
 
-export default function MessageBubble({ msg, isDraft = false }: { msg: Message; isDraft?: boolean }) {
+export default function MessageBubble({ msg, isDraft = false, mode = "policy" }: { msg: Message; isDraft?: boolean; mode?: string }) {
   if (msg.role === "user") return <div className="bubble user">{msg.content}</div>;
-  return <AssistantBubble msg={msg} isDraft={isDraft} />;
+  return <AssistantBubble msg={msg} isDraft={isDraft} mode={mode} />;
+}
+
+/** While an answer is on its way: a spinner, what is happening now, and the seconds so far. */
+function Working({ msg, mode }: { msg: Message; mode: string }) {
+  const [started] = useState(() => Date.now());
+  const [secs, setSecs] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setSecs(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [started]);
+
+  const n = msg.sources?.length ?? 0;
+  let text: string;
+  if (msg.content) text = mode === "draft" ? "Writing the draft…" : "Writing…";
+  else if (msg.sources) text = `Reading ${n} source${n === 1 ? "" : "s"} and writing the answer…`;
+  else text = mode === "policy" ? "Searching the policy wordings you can see…" : "Fetching the claim file…";
+
+  return (
+    <div className="working" role="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" />
+      <span>{text}</span>
+      {secs > 0 && <span className="muted">{secs} s</span>}
+    </div>
+  );
 }
 
 /** Copy a draft email without the citation labels, ready to paste into the email client. */
@@ -38,7 +62,7 @@ function CopyButton({ text }: { text: string }) {
   return <button className="link small" onClick={copy}>{done ? "Copied" : "Copy email (without labels)"}</button>;
 }
 
-function AssistantBubble({ msg, isDraft }: { msg: Message; isDraft: boolean }) {
+function AssistantBubble({ msg, isDraft, mode }: { msg: Message; isDraft: boolean; mode: string }) {
   // Sources: the clauses sent to the model (live), or the saved citations (reopened chat).
   const sources = useMemo(() => {
     const map: Record<string, Source> = {};
@@ -88,7 +112,8 @@ function AssistantBubble({ msg, isDraft }: { msg: Message; isDraft: boolean }) {
       >
         {linkLabels(msg.content)}
       </ReactMarkdown>
-      {msg.streaming && <span className="cursor" />}
+      {msg.streaming && msg.content && <span className="cursor" />}
+      {msg.streaming && <Working msg={msg} mode={mode} />}
 
       {used.length > 0 && !msg.streaming && (
         <div className="sources">

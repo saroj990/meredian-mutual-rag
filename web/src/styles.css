@@ -112,6 +112,16 @@ textarea, input, select { font: inherit; }
 .status.refused { background: #eef1f6; color: var(--muted); }
 .cursor { display: inline-block; width: 7px; height: 14px; background: var(--muted); animation: blink 1s infinite; vertical-align: text-bottom; }
 @keyframes blink { 50% { opacity: 0; } }
+.working { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.bubble.assistant > :not(.working) + .working { margin-top: 10px; }
+.spinner {
+  display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--accent); animation: spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+.spinner.light { border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
 
 .chip {
   display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px;
