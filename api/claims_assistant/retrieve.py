@@ -73,12 +73,23 @@ class Hit:
 
 
 @dataclass
+class OutOfForce:
+    doc_id: str
+    version: str
+    title: str
+    effective_from: date
+    effective_to: date | None
+
+
+@dataclass
 class Retrieval:
     hits: list[Hit]
     gate_passed: bool
     best_similarity: float
     as_of: date | None
     searched: list[str] = field(default_factory=list)  # documents in scope, for "here is where I looked"
+    # Documents that match the question but have no version in force on the date of loss.
+    not_in_force: list[OutOfForce] = field(default_factory=list)
 
 
 COLUMNS = """c.chunk_id, c.doc_id, c.version, c.title, c.product_line, c.branch, c.clause_no, c.clause_title,
@@ -94,42 +105,26 @@ def _version_filter(as_of: date | None) -> tuple[str, dict]:
                  WHERE status = 'active' ORDER BY doc_id, effective_from DESC)""", {})
 
 
-async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | None = None,
-                 top_k: int | None = None, docs: list[str] | None = None) -> Retrieval:
-    """docs: optional "doc_id:version" list, to search only the policy of one claim."""
-    top_k = top_k or settings.top_k
-    acl_sql, params = scope_filter(user, "c")
-    if docs is not None:
-        ver_sql, ver_params = "(c.doc_id || ':' || c.version) = ANY(%(docs)s)", {"docs": docs}
-    else:
-        ver_sql, ver_params = _version_filter(as_of)
-    params |= ver_params
-    params |= {"q": query, "n": settings.candidates, "qvec": await llm.embed_query(query)}
-    where = f"d.status = 'active' AND {acl_sql} AND {ver_sql}"
-
-    async with pool().connection() as conn:
-        vec_rows = await (await conn.execute(
-            f"""SELECT {COLUMNS}, 1 - (c.embedding <=> %(qvec)s::vector) AS similarity
-                FROM chunks c JOIN documents d USING (doc_id, version)
-                WHERE {where}
-                ORDER BY c.embedding <=> %(qvec)s::vector LIMIT %(n)s""",
-            params,
-        )).fetchall()
-        # Keyword search with OR between words, so natural questions still match.
-        kw_rows = await (await conn.execute(
-            f"""WITH q AS (SELECT to_tsquery('english',
-                              replace(plainto_tsquery('english', %(q)s)::text, '&', '|')) AS tsq)
-                SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq) AS kw
-                FROM chunks c JOIN documents d USING (doc_id, version), q
-                WHERE {where} AND q.tsq::text <> '' AND c.tsv @@ q.tsq
-                ORDER BY kw DESC LIMIT %(n)s""",
-            params,
-        )).fetchall()
-        scope_rows = await (await conn.execute(
-            f"""SELECT DISTINCT c.title, c.version FROM chunks c JOIN documents d USING (doc_id, version)
-                WHERE {where} ORDER BY 1, 2""",
-            {k: v for k, v in params.items() if k not in ("q", "n", "qvec")},
-        )).fetchall()
+async def _ranked(conn, where: str, params: dict) -> tuple[list[Hit], float]:
+    """Vector top-N and keyword top-N under `where`, fused by reciprocal rank.
+    Returns all candidates best first, and the best vector similarity among them."""
+    vec_rows = await (await conn.execute(
+        f"""SELECT {COLUMNS}, 1 - (c.embedding <=> %(qvec)s::vector) AS similarity
+            FROM chunks c JOIN documents d USING (doc_id, version)
+            WHERE {where}
+            ORDER BY c.embedding <=> %(qvec)s::vector LIMIT %(n)s""",
+        params,
+    )).fetchall()
+    # Keyword search with OR between words, so natural questions still match.
+    kw_rows = await (await conn.execute(
+        f"""WITH q AS (SELECT to_tsquery('english',
+                          replace(plainto_tsquery('english', %(q)s)::text, '&', '|')) AS tsq)
+            SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq) AS kw
+            FROM chunks c JOIN documents d USING (doc_id, version), q
+            WHERE {where} AND q.tsq::text <> '' AND c.tsv @@ q.tsq
+            ORDER BY kw DESC LIMIT %(n)s""",
+        params,
+    )).fetchall()
 
     hits: dict[str, Hit] = {}
     for rank, r in enumerate(vec_rows, start=1):
@@ -145,15 +140,60 @@ async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | No
     for h in hits.values():
         h.score = sum(1 / (RRF_K + r) for r in (h.vec_rank, h.kw_rank) if r)
 
-    ranked = sorted(hits.values(), key=lambda h: h.score, reverse=True)[:top_k]
     best = max((h.similarity for h in hits.values()), default=0.0)
+    return sorted(hits.values(), key=lambda h: h.score, reverse=True), best
+
+
+# A document none of whose versions is in force on the date of loss.
+NO_VERSION_IN_FORCE = """NOT EXISTS (
+    SELECT 1 FROM documents d2 WHERE d2.doc_id = c.doc_id AND d2.status = 'active'
+      AND d2.effective_from <= %(as_of)s AND (d2.effective_to IS NULL OR d2.effective_to >= %(as_of)s))"""
+
+
+async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | None = None,
+                 top_k: int | None = None, docs: list[str] | None = None) -> Retrieval:
+    """docs: optional "doc_id:version" list, to search only the policy of one claim."""
+    top_k = top_k or settings.top_k
+    acl_sql, params = scope_filter(user, "c")
+    if docs is not None:
+        ver_sql, ver_params = "(c.doc_id || ':' || c.version) = ANY(%(docs)s)", {"docs": docs}
+    else:
+        ver_sql, ver_params = _version_filter(as_of)
+    params |= ver_params
+    params |= {"q": query, "n": settings.candidates, "qvec": await llm.embed_query(query)}
+    where = f"d.status = 'active' AND {acl_sql} AND {ver_sql}"
+
+    not_in_force: list[OutOfForce] = []
+    async with pool().connection() as conn:
+        ranked, best = await _ranked(conn, where, params)
+        ranked = ranked[:top_k]
+        if as_of and docs is None:
+            # Search again with the documents the date of loss left out entirely, and
+            # report those that would have made the top results.
+            wide, _ = await _ranked(
+                conn, f"d.status = 'active' AND {acl_sql} AND ({ver_sql} OR {NO_VERSION_IN_FORCE})", params)
+            for h in wide[:top_k]:
+                if (h.similarity >= settings.gate_min_similarity and not _in_force(h, as_of)
+                        and h.doc_id not in {o.doc_id for o in not_in_force}):
+                    not_in_force.append(OutOfForce(h.doc_id, h.version, h.title, h.effective_from, h.effective_to))
+        scope_rows = await (await conn.execute(
+            f"""SELECT DISTINCT c.title, c.version FROM chunks c JOIN documents d USING (doc_id, version)
+                WHERE {where} ORDER BY 1, 2""",
+            {k: v for k, v in params.items() if k not in ("q", "n", "qvec")},
+        )).fetchall()
+
     return Retrieval(
         hits=ranked,
         gate_passed=bool(ranked) and best >= settings.gate_min_similarity,
         best_similarity=round(best, 4),
         as_of=as_of,
         searched=[f"{r['title']} (v{r['version']})" for r in scope_rows],
+        not_in_force=not_in_force,
     )
+
+
+def _in_force(h: Hit, on: date) -> bool:
+    return h.effective_from <= on and (h.effective_to is None or h.effective_to >= on)
 
 
 def parse_as_of(value: str | None, question: str) -> date | None:

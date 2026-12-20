@@ -142,6 +142,36 @@ async def test_search_never_returns_another_branchs_document(indexed):
         assert "Sahyadri" not in json.dumps(e)
 
 
+def final_answer(ev: dict) -> str:
+    return (ev.get("done") or ev["refused"])[0]["content"]
+
+
+async def test_refusal_names_a_matching_policy_not_in_force_on_the_date(indexed):
+    # The fleet endorsement ran 2024-06-01 to 2025-05-31; a later date of loss leaves it out.
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    ev = await ask("mum_motor", "What deductible applies to the Sahyadri fleet?", llm, as_of="2026-12-20")
+    answer = final_answer(ev)
+    assert "couldn't find" in answer
+    assert "Sahyadri Demo Logistics" in answer and "1 June 2024 to 31 May 2025" in answer
+    assert "20 December 2026" in answer
+    async with indexed.connection() as conn:
+        saved = await (await conn.execute(
+            "SELECT content FROM messages WHERE role = 'assistant' ORDER BY created_at DESC LIMIT 1")).fetchone()
+    assert saved["content"] == answer
+
+
+async def test_date_in_the_policy_period_answers_without_a_note(indexed):
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    ev = await ask("mum_motor", "What deductible applies to the Sahyadri fleet?", llm, as_of="2024-08-01")
+    assert ev["done"][0]["status"] == "verified" and "in force only" not in ev["done"][0]["content"]
+
+
+async def test_not_in_force_note_never_names_another_branchs_document(indexed):
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    ev = await ask("del_motor", "What deductible applies to the fleet?", llm, as_of="2026-12-20")
+    assert "Sahyadri" not in final_answer(ev)
+
+
 async def test_gate_answers_not_found_without_the_model(indexed):
     llm = FakeLLM("should not be called")
     ev = await ask("mum_motor", "zzqx qwv plok", llm)

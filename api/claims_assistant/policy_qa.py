@@ -18,7 +18,7 @@ from .citations import check, citation_records
 from .guard import clean, leaked
 from .llm import LLMClient
 from .oplog import log_event, user_hash
-from .retrieve import Hit, Retrieval, parse_as_of, search
+from .retrieve import Hit, OutOfForce, Retrieval, parse_as_of, search
 
 SYSTEM_PROMPT = """You are the Meridian Mutual claims assistant. You help claims handlers understand policy wordings.
 
@@ -32,6 +32,24 @@ Answer using ONLY the clauses inside <clauses>. Rules:
 6. Be brief: a direct answer in one to three short paragraphs, or a short list. Do not add a list of sources at the end; the app shows them."""
 
 NOT_FOUND_TEXT = "I couldn't find anything relevant to this in the policy wordings available to you."
+
+
+def long_date(d: date) -> str:
+    return f"{d.day} {d:%B %Y}"
+
+
+def not_in_force_note(docs: list[OutOfForce], as_of: date | None) -> str:
+    """Tells the user when the date of loss is why a matching policy was not searched."""
+    if not docs or not as_of:
+        return ""
+    lines = []
+    for o in docs:
+        period = (f"from {long_date(o.effective_from)} to {long_date(o.effective_to)}" if o.effective_to
+                  else f"from {long_date(o.effective_from)}")
+        lines.append(f"{o.title} (version {o.version}) matches your question, but it is in force only {period}, "
+                     f"so it was not searched for a date of loss of {long_date(as_of)}.")
+    return ("\n\n" + " ".join(lines)
+            + " To search it, clear the date of loss or choose a date in that period.")
 
 
 def clause_block(label: str, h: Hit, text: str) -> str:
@@ -93,16 +111,18 @@ async def handle_policy_message(user: UserContext, conversation_id: uuid.UUID, q
     doc_versions = sorted({f"{h.doc_id}:{h.version}" for h in retrieval.hits})
 
     # ---------- retrieval gate ----------
+    note = not_in_force_note(retrieval.not_in_force, as_of)
     if not retrieval.gate_passed:
+        answer = NOT_FOUND_TEXT + note
         latency = int((time.perf_counter() - start) * 1000)
-        mid = await conversations.add_message(conversation_id, "assistant", NOT_FOUND_TEXT, status="refused",
+        mid = await conversations.add_message(conversation_id, "assistant", answer, status="refused",
                                               retrieved_chunk_ids=chunk_ids, latency_ms=latency)
         await audit.record(request_id=request_id, user_id=user.user_id, mode="policy", question=question,
-                           answer=NOT_FOUND_TEXT, message_id=mid, chunk_ids=chunk_ids, doc_versions=doc_versions,
+                           answer=answer, message_id=mid, chunk_ids=chunk_ids, doc_versions=doc_versions,
                            status="refused", latency_ms=latency)
         log_event("answer", request_id=request_id, user_hash=user_hash(user.user_id), mode="policy",
                   status="refused", gate=retrieval.best_similarity, latency_ms=latency, chunks=len(chunk_ids))
-        yield "refused", {"message_id": mid, "content": NOT_FOUND_TEXT, "searched": retrieval.searched,
+        yield "refused", {"message_id": mid, "content": answer, "searched": retrieval.searched,
                           "as_of": as_of, "best_similarity": retrieval.best_similarity, "latency_ms": latency}
         return
 
@@ -128,6 +148,8 @@ async def handle_policy_message(user: UserContext, conversation_id: uuid.UUID, q
     leaks = leaked(answer, removed)
     if leaks:  # the answer repeats instructions that were hidden in a document
         checked.status = "unverified"
+    if checked.status == "refused":
+        answer += note
     cites = citation_records(checked.used_labels, label_map)
     latency = int((time.perf_counter() - start) * 1000)
     mid = await conversations.add_message(

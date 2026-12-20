@@ -224,3 +224,17 @@ def test_operational_log_drops_question_and_answer_text():
     record = json.loads(buf.getvalue())
     assert set(record) == {"ts", "event", "status", "latency_ms"}
     assert "ABCDE1234F" not in buf.getvalue()
+
+
+def test_not_in_force_note():
+    from claims_assistant.policy_qa import not_in_force_note
+    from claims_assistant.retrieve import OutOfForce
+    fleet = OutOfForce("MM-FLEET-MUM", "2024-06", "Fleet Endorsement", date(2024, 6, 1), date(2025, 5, 31))
+    note = not_in_force_note([fleet], date(2026, 12, 20))
+    assert "Fleet Endorsement (version 2024-06)" in note
+    assert "in force only from 1 June 2024 to 31 May 2025" in note
+    assert "date of loss of 20 December 2026" in note
+    future = OutOfForce("MM-X", "2027-01", "Future Policy", date(2027, 1, 1), None)
+    assert "in force only from 1 January 2027," in not_in_force_note([future], date(2026, 12, 20))
+    assert not_in_force_note([], date(2026, 12, 20)) == ""
+    assert not_in_force_note([fleet], None) == ""
