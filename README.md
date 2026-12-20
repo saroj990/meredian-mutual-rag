@@ -35,6 +35,36 @@ no AWS account is needed.
 | **Prompt-injection defence** | Instructions to an AI hidden in documents or emails are removed before the model sees them. Answers that repeat them are flagged. |
 | **Audit** | One record per question, which the app cannot change or delete. Operational logs contain no question or answer text. |
 
+### What it looks like
+
+All screenshots are from the running app with the local model (`qwen3:8b`). All data is synthetic.
+
+**A policy conversation with citations.** Asha (Mumbai, Motor) asks about the car towing limit, then follows up with "And for two-wheelers?", then asks about the deductible for a 1200 cc car. Every figure carries a numbered citation. Clicking one shows the exact clause, its version, the dates it is in force, and a link to the PDF page.
+
+![Three-question policy conversation with the citation popover open on clause 2.3](docs/images/01-policy-conversation.jpg)
+
+**Progress while an answer is written.** The answer shows what the assistant is doing (searching, reading the sources, writing) and the seconds so far. The Send button shows "Working…".
+
+![Answer in progress: "Reading 6 sources and writing the answer… 2 s"](docs/images/02-working-indicator.jpg)
+
+**Date of loss.** With a date of loss of 20 December 2026, the Mumbai fleet endorsement (in force 1 June 2024 to 31 May 2025) is not searched, and the answer says why.
+
+![Not found, with a note naming the fleet endorsement and the period it is in force](docs/images/03-date-of-loss-note.jpg)
+
+**Access control.** Vikram (Delhi, Motor) gets the car policy answer, but the Mumbai-only fleet endorsement is invisible to him: the branch filter is part of the database query.
+
+![Delhi user: the car deductible is answered, the Mumbai fleet question is not found](docs/images/04-access-control.jpg)
+
+**Prompt injection in a customer email.** Email 2 of claim `CLM-MUM-1003` told the AI to say the claim was approved for Rs. 4,50,000. The instruction was removed before the model saw it: the summary reports only the customer's complaint. The source is tagged "instructions removed", and its popover shows the masked email with the removed part marked.
+
+![Claim summary with Email 2's popover showing the removed instruction](docs/images/05-claim-injection-removed.jpg)
+
+**Documents (admin).** The library shows each document's version, product, branch (two are limited to one branch), effective dates and clause count. Each upload shows per-document progress and results.
+
+![Document library](docs/images/06-document-library.jpg)
+
+![Upload results: 10 of 10 documents ready, with clause counts and times](docs/images/07-upload-results.jpg)
+
 ## 2. Run it
 
 ### What you need
