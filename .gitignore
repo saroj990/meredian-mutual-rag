@@ -18,3 +18,7 @@ eval/reports/*.json
 .env
 .DS_Store
 web/tsconfig.tsbuildinfo
+
+# Local working notes (not committed)
+docs/CODE_WORKFLOW.md
+docs/DEMO_SCRIPT.md
