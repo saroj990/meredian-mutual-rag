@@ -137,6 +137,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
 
   function patchLast(patch: Partial<Message> | ((m: Message) => Partial<Message>)) {
     setMessages((prev) => {
+      if (!prev.length) return prev; // the request failed before any message was shown
       const last = prev[prev.length - 1];
       const p = typeof patch === "function" ? patch(last) : patch;
       return [...prev.slice(0, -1), { ...last, ...p }];
