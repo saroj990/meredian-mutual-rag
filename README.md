@@ -184,7 +184,7 @@ Useful claims for a demo:
 
 1. Choose **Asha (Mumbai, Motor)**, then **Policy Q&A** in the left panel.
 2. Click an example question or type one, then press Enter.
-3. Optional: set **Date of loss** below the question box to get the policy version in force on that date. A date written in the question ("an accident on 10 January 2024") works too.
+3. Optional: set **Date of loss** below the question box to get the policy version in force on that date. A date written in the question ("an accident on 10 January 2024") works too. With only a month or year ("for 2026"), every version in force at some time in it is searched.
 4. Ask follow-ups in the same conversation: "And for two-wheelers?" uses the previous question for context.
 
 Questions to try, with the answers you should get:
@@ -195,6 +195,7 @@ Questions to try, with the answers you should get:
 | Asha | Same question, with date of loss 10 Jan 2024 | Rs. 1,000 (clause 2.3, **v2023-04**) |
 | Asha | What is the towing limit under the private car policy? → And for two-wheelers? | Rs. 2,500 → Rs. 750 |
 | Asha | What deductible applies to the Sahyadri Demo Logistics fleet? | Rs. 5,000 per vehicle per claim (fleet endorsement E.2) |
+| Asha | Same question, ending "for 2026?" | **Not found**, with a note that the endorsement is in force only from 1 June 2024 to 31 May 2025 |
 | Vikram | Same fleet question | **Not found** (that endorsement is Mumbai only) |
 | Rohan | What is the room rent limit under the individual health policy? | 1% of the sum insured per day |
 | Asha | Who won the cricket world cup in 2011? | **Not found** (the model is not called) |
@@ -529,7 +530,7 @@ Browser (React) ──HTTP/SSE──> app (FastAPI) ──SQL──> Postgres 16
 
 - **Search:** Postgres full-text search and pgvector similarity, 20 candidates each, merged by reciprocal rank fusion into the top 6. The user's branch and product filter and the version filter are part of the same SQL query.
 - **Gate:** if the best match is below a similarity of 0.60, the answer is "not found" without calling the model. The threshold was calibrated on the answer key.
-- **Prompt:** clauses labelled C1…C6, with their source, version and dates; the last 3 turns of the conversation without their labels.
+- **Prompt:** clauses labelled C1…C6, with their source, version and dates; the last 3 turns of the conversation without their labels. An earlier answer is left out if it used a policy version that does not apply to the current question.
 - **Answers stream** to the browser as Server-Sent Events: sources first, then the words, then the citation-check result.
 - **Storage:** conversations, messages (with their citations), ingestion progress, the summary cache and the audit table all live in Postgres. PDFs are kept in `data/storage/policies/`.
 

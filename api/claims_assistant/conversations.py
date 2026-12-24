@@ -53,15 +53,31 @@ async def messages(conversation_id: uuid.UUID) -> list[dict]:
         )).fetchall()
 
 
-async def history_for_prompt(conversation_id: uuid.UUID) -> list[dict]:
-    """The last few turns, as plain question/answer text (about 1,000 tokens)."""
+OMITTED_ANSWER = "(Earlier answer left out: it used policy versions that do not apply to the next question.)"
+
+
+async def recent_turns(conversation_id: uuid.UUID) -> list[dict]:
     rows = await messages(conversation_id)
-    turns = [r for r in rows if r["status"] not in ("error",)][-2 * settings.history_turns:]
+    return [r for r in rows if r["status"] not in ("error",)][-2 * settings.history_turns:]
+
+
+def as_history(turns: list[dict], versions: set[str] | None = None) -> list[dict]:
+    """Turns as plain question/answer text for the prompt (about 1,000 tokens).
+
+    versions: the "doc_id:version" set searched for the current question. An earlier answer
+    written from any other version is left out; its question stays, for follow-ups."""
     out = []
     for r in turns:
-        text = strip_labels(r["content"]) if r["role"] == "assistant" else r["content"]
+        text = r["content"]
+        if r["role"] == "assistant":
+            used = {":".join(c.split(":")[:2]) for c in r["retrieved_chunk_ids"]}
+            text = OMITTED_ANSWER if versions is not None and not used <= versions else strip_labels(text)
         out.append({"role": r["role"], "content": text[:1500]})
     return out
+
+
+async def history_for_prompt(conversation_id: uuid.UUID) -> list[dict]:
+    return as_history(await recent_turns(conversation_id))
 
 
 async def add_message(conversation_id: uuid.UUID, role: str, content: str, **fields) -> uuid.UUID:

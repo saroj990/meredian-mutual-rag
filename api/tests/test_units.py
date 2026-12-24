@@ -18,7 +18,7 @@ from claims_assistant.claims import inr, mask
 from claims_assistant.guard import REMOVED, clean, leaked
 from claims_assistant.ingestion.clause_parser import has_text_layer, parse
 from claims_assistant.oplog import log_event
-from claims_assistant.retrieve import date_in_text
+from claims_assistant.retrieve import Period, date_in_text, period_in_text
 
 from .conftest import DATA, POLICIES
 
@@ -216,6 +216,24 @@ def test_date_in_question(text, expected):
     assert date_in_text(text) == expected
 
 
+@pytest.mark.parametrize("text,start,end", [
+    ("What deductible applies to the fleet for 2026?", date(2026, 1, 1), date(2026, 12, 31)),
+    ("in 2023 what was the towing limit", date(2023, 1, 1), date(2023, 12, 31)),
+    ("a loss in February 2024", date(2024, 2, 1), date(2024, 2, 29)),
+    ("accident on 10 January 2024", date(2024, 1, 10), date(2024, 1, 10)),
+])
+def test_period_in_question(text, start, end):
+    assert period_in_text(text) == Period(start, end)
+
+
+@pytest.mark.parametrize("text", [
+    "What is the premium for a 2022 Honda City?", "premium for 2022 Honda City", "deductible for 2000 cc cars",
+    "What is the limit of Rs. 2000?", "summary of CLM-MUM-2004",
+])
+def test_other_numbers_are_not_a_period(text):
+    assert period_in_text(text) is None
+
+
 def test_operational_log_drops_question_and_answer_text():
     buf = io.StringIO()
     with redirect_stdout(buf):
@@ -230,11 +248,12 @@ def test_not_in_force_note():
     from claims_assistant.policy_qa import not_in_force_note
     from claims_assistant.retrieve import OutOfForce
     fleet = OutOfForce("MM-FLEET-MUM", "2024-06", "Fleet Endorsement", date(2024, 6, 1), date(2025, 5, 31))
-    note = not_in_force_note([fleet], date(2026, 12, 20))
+    note = not_in_force_note([fleet], Period.day(date(2026, 12, 20)))
     assert "Fleet Endorsement (version 2024-06)" in note
     assert "in force only from 1 June 2024 to 31 May 2025" in note
     assert "date of loss of 20 December 2026" in note
     future = OutOfForce("MM-X", "2027-01", "Future Policy", date(2027, 1, 1), None)
-    assert "in force only from 1 January 2027," in not_in_force_note([future], date(2026, 12, 20))
-    assert not_in_force_note([], date(2026, 12, 20)) == ""
+    assert "in force only from 1 January 2027," in not_in_force_note([future], Period.day(date(2026, 12, 20)))
+    assert not_in_force_note([], Period.day(date(2026, 12, 20))) == ""
     assert not_in_force_note([fleet], None) == ""
+    assert "not searched for a loss in 2026." in not_in_force_note([fleet], period_in_text("for 2026?"))

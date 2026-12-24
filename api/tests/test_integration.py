@@ -160,6 +160,37 @@ async def test_refusal_names_a_matching_policy_not_in_force_on_the_date(indexed)
     assert saved["content"] == answer
 
 
+async def test_a_year_in_the_question_is_a_date_of_loss(indexed):
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    answer = final_answer(await ask("mum_motor", "What deductible applies to the Sahyadri fleet for 2026?", llm))
+    assert "5,000" not in answer and "1 June 2024 to 31 May 2025" in answer and "a loss in 2026" in answer
+    ev = await ask("mum_motor", "What deductible applies to the Sahyadri fleet for 2025?", llm)
+    assert ev["done"][0]["status"] == "verified" and "in force only" not in ev["done"][0]["content"]
+
+
+async def test_note_ignores_a_match_that_comes_only_from_the_previous_question(indexed):
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    conv = (await conversations.create("mum_motor", "policy", None, "test"))["conversation_id"]
+    async def then(q):
+        return final_answer(await run(handle_policy_message(USERS["mum_motor"], conv, q, None, llm)))
+    await then("What deductible applies to the Sahyadri fleet?")
+    assert "in force only" in await then("And in 2026?")
+    await then("What deductible applies to the Sahyadri fleet?")
+    assert "in force only" not in await then("Who won the cricket world cup in 2011?")
+
+
+async def test_earlier_answer_from_a_version_out_of_force_is_not_in_the_prompt(indexed):
+    llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
+    conv = (await conversations.create("mum_motor", "policy", None, "test"))["conversation_id"]
+    q = "What deductible applies to the Sahyadri fleet?"
+    for as_of in (None, None, "2026-12-20"):
+        await run(handle_policy_message(USERS["mum_motor"], conv, q, as_of, llm))
+    same_scope, other_date = json.dumps(llm.prompts[1][1:-1]), json.dumps(llm.prompts[2])
+    assert "5,000" in same_scope  # follow-ups still see earlier answers
+    assert "5,000 per vehicle" not in other_date and "Rs. 5,000" not in json.dumps(llm.prompts[2][1:-1])
+    assert conversations.OMITTED_ANSWER in other_date
+
+
 async def test_date_in_the_policy_period_answers_without_a_note(indexed):
     llm = FakeLLM(cite("E.2", "Rs. 5,000"), {"fleet": await chunk_vector(indexed, "MM-FLEET-MUM:2024-06:E.2")})
     ev = await ask("mum_motor", "What deductible applies to the Sahyadri fleet?", llm, as_of="2024-08-01")

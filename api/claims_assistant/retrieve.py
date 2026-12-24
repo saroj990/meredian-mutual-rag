@@ -6,11 +6,13 @@ keyword top-N (Postgres full-text) + vector top-N (pgvector, cosine)
 
 Version selection:
   - with a date of loss: the versions in force on that date;
+  - with only a month or year ("in 2026"): the versions in force at any time in it;
   - without one: the latest version of each document.
 """
 
 from __future__ import annotations
 
+import calendar
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -31,6 +33,51 @@ DATE_PATTERNS = [
     re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + "|".join(MONTHS) + r")[a-z]*,?\s+(\d{4})\b", re.I),
     re.compile(r"\b(" + "|".join(MONTHS) + r")[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I),
 ]
+
+
+MONTH_YEAR_RE = re.compile(r"\b(" + "|".join(MONTHS) + r")\b\.?,?\s+(20\d{2})\b", re.I)
+# A year alone counts only where it reads as a time ("for 2026?", "in 2023 for a car"), so that
+# "a 2022 Honda City" and "for 2000 cc" are not taken as dates.
+YEAR_RE = re.compile(
+    r"\b(?:in|for|during|of|since|year)\s+(?:the\s+)?(?:year\s+)?(20\d{2})"
+    r"(?=\s*(?:$|[?.,;:!)]|(?:for|on|in|under|the|to|and|or|if|is|was|what|does|did|when)\b))", re.I)
+
+
+@dataclass(frozen=True)
+class Period:
+    """When the loss happened: one day, or a whole month or year if that is all the user gave."""
+    start: date
+    end: date
+
+    @classmethod
+    def day(cls, d: date) -> Period:
+        return cls(d, d)
+
+    @property
+    def is_day(self) -> bool:
+        return self.start == self.end
+
+    def __str__(self) -> str:
+        """"20 December 2026", "December 2026" or "2026"."""
+        if self.is_day:
+            return long_date(self.start)
+        return f"{self.start:%B %Y}" if self.start.month == self.end.month else str(self.start.year)
+
+
+def long_date(d: date) -> str:
+    return f"{d.day} {d:%B %Y}"
+
+
+def period_in_text(text: str) -> Period | None:
+    """The date of loss written in the question: a full date, else a month and year, else a year."""
+    if d := date_in_text(text):
+        return Period.day(d)
+    if m := MONTH_YEAR_RE.search(text):
+        year, month = int(m.group(2)), MONTHS[m.group(1).lower()]
+        return Period(date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1]))
+    if m := YEAR_RE.search(text):
+        return Period(date(int(m.group(1)), 1, 1), date(int(m.group(1)), 12, 31))
+    return None
 
 
 def date_in_text(text: str) -> date | None:
@@ -86,8 +133,9 @@ class Retrieval:
     hits: list[Hit]
     gate_passed: bool
     best_similarity: float
-    as_of: date | None
+    as_of: Period | None
     searched: list[str] = field(default_factory=list)  # documents in scope, for "here is where I looked"
+    versions: set[str] = field(default_factory=set)  # the same documents, as "doc_id:version"
     # Documents that match the question but have no version in force on the date of loss.
     not_in_force: list[OutOfForce] = field(default_factory=list)
 
@@ -96,10 +144,10 @@ COLUMNS = """c.chunk_id, c.doc_id, c.version, c.title, c.product_line, c.branch,
              c.breadcrumb, c.page_start, c.page_end, c.text, c.effective_from, c.effective_to"""
 
 
-def _version_filter(as_of: date | None) -> tuple[str, dict]:
+def _version_filter(as_of: Period | None) -> tuple[str, dict]:
     if as_of:
-        return ("(c.effective_from <= %(as_of)s AND (c.effective_to IS NULL OR c.effective_to >= %(as_of)s))",
-                {"as_of": as_of})
+        return ("(c.effective_from <= %(loss_end)s AND (c.effective_to IS NULL OR c.effective_to >= %(loss_start)s))",
+                {"loss_start": as_of.start, "loss_end": as_of.end})
     return ("""(c.doc_id, c.version) IN (
                  SELECT DISTINCT ON (doc_id) doc_id, version FROM documents
                  WHERE status = 'active' ORDER BY doc_id, effective_from DESC)""", {})
@@ -147,10 +195,10 @@ async def _ranked(conn, where: str, params: dict) -> tuple[list[Hit], float]:
 # A document none of whose versions is in force on the date of loss.
 NO_VERSION_IN_FORCE = """NOT EXISTS (
     SELECT 1 FROM documents d2 WHERE d2.doc_id = c.doc_id AND d2.status = 'active'
-      AND d2.effective_from <= %(as_of)s AND (d2.effective_to IS NULL OR d2.effective_to >= %(as_of)s))"""
+      AND d2.effective_from <= %(loss_end)s AND (d2.effective_to IS NULL OR d2.effective_to >= %(loss_start)s))"""
 
 
-async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | None = None,
+async def search(user: UserContext, query: str, llm: LLMClient, as_of: Period | None = None,
                  top_k: int | None = None, docs: list[str] | None = None) -> Retrieval:
     """docs: optional "doc_id:version" list, to search only the policy of one claim."""
     top_k = top_k or settings.top_k
@@ -177,7 +225,7 @@ async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | No
                         and h.doc_id not in {o.doc_id for o in not_in_force}):
                     not_in_force.append(OutOfForce(h.doc_id, h.version, h.title, h.effective_from, h.effective_to))
         scope_rows = await (await conn.execute(
-            f"""SELECT DISTINCT c.title, c.version FROM chunks c JOIN documents d USING (doc_id, version)
+            f"""SELECT DISTINCT c.title, c.version, c.doc_id FROM chunks c JOIN documents d USING (doc_id, version)
                 WHERE {where} ORDER BY 1, 2""",
             {k: v for k, v in params.items() if k not in ("q", "n", "qvec")},
         )).fetchall()
@@ -188,18 +236,19 @@ async def search(user: UserContext, query: str, llm: LLMClient, as_of: date | No
         best_similarity=round(best, 4),
         as_of=as_of,
         searched=[f"{r['title']} (v{r['version']})" for r in scope_rows],
+        versions={f"{r['doc_id']}:{r['version']}" for r in scope_rows},
         not_in_force=not_in_force,
     )
 
 
-def _in_force(h: Hit, on: date) -> bool:
-    return h.effective_from <= on and (h.effective_to is None or h.effective_to >= on)
+def _in_force(h: Hit, during: Period) -> bool:
+    return h.effective_from <= during.end and (h.effective_to is None or h.effective_to >= during.start)
 
 
-def parse_as_of(value: str | None, question: str) -> date | None:
+def parse_as_of(value: str | None, question: str) -> Period | None:
     if value:
         try:
-            return datetime.strptime(value, "%Y-%m-%d").date()
+            return Period.day(datetime.strptime(value, "%Y-%m-%d").date())
         except ValueError:
             pass
-    return date_in_text(question)
+    return period_in_text(question)

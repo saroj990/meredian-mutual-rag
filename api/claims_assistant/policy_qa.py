@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import time
 import uuid
-from datetime import date
 from typing import AsyncIterator
 
 from . import audit, conversations
@@ -18,7 +17,7 @@ from .citations import check, citation_records
 from .guard import clean, leaked
 from .llm import LLMClient
 from .oplog import log_event, user_hash
-from .retrieve import Hit, OutOfForce, Retrieval, parse_as_of, search
+from .retrieve import Hit, OutOfForce, Period, Retrieval, long_date, parse_as_of, search
 
 SYSTEM_PROMPT = """You are the Meridian Mutual claims assistant. You help claims handlers understand policy wordings.
 
@@ -34,22 +33,20 @@ Answer using ONLY the clauses inside <clauses>. Rules:
 NOT_FOUND_TEXT = "I couldn't find anything relevant to this in the policy wordings available to you."
 
 
-def long_date(d: date) -> str:
-    return f"{d.day} {d:%B %Y}"
-
-
-def not_in_force_note(docs: list[OutOfForce], as_of: date | None) -> str:
+def not_in_force_note(docs: list[OutOfForce], as_of: Period | None) -> str:
     """Tells the user when the date of loss is why a matching policy was not searched."""
     if not docs or not as_of:
         return ""
+    loss = f"a date of loss of {as_of}" if as_of.is_day else f"a loss in {as_of}"
     lines = []
     for o in docs:
         period = (f"from {long_date(o.effective_from)} to {long_date(o.effective_to)}" if o.effective_to
                   else f"from {long_date(o.effective_from)}")
         lines.append(f"{o.title} (version {o.version}) matches your question, but it is in force only {period}, "
-                     f"so it was not searched for a date of loss of {long_date(as_of)}.")
+                     f"so it was not searched for {loss}.")
     return ("\n\n" + " ".join(lines)
-            + " To search it, clear the date of loss or choose a date in that period.")
+            + (" To search it, clear the date of loss or choose a date in that period." if as_of.is_day
+               else " To search it, ask about a date in that period."))
 
 
 def clause_block(label: str, h: Hit, text: str) -> str:
@@ -59,7 +56,7 @@ def clause_block(label: str, h: Hit, text: str) -> str:
 
 
 def build_messages(question: str, hits: list[Hit], history: list[dict],
-                   as_of: date | None) -> tuple[list[dict], dict, list[str]]:
+                   as_of: Period | None) -> tuple[list[dict], dict, list[str]]:
     """Returns the chat messages, the label map and any text removed by the injection guard."""
     label_map: dict[str, dict] = {}
     blocks = []
@@ -76,8 +73,14 @@ def build_messages(question: str, hits: list[Hit], history: list[dict],
         if cleaned.removed:
             label_map[label]["instructions_removed"] = len(cleaned.removed)
         blocks.append(clause_block(label, h, cleaned.text))
-    date_note = (f"The date of loss is {as_of.isoformat()}. The clauses are from the policy versions in force on that date.\n\n"
-                 if as_of else "")
+    if as_of is None:
+        date_note = ""
+    elif as_of.is_day:
+        date_note = (f"The date of loss is {as_of.start.isoformat()}. "
+                     "The clauses are from the policy versions in force on that date.\n\n")
+    else:
+        date_note = (f"The date of loss is in {as_of}. "
+                     "The clauses are from the policy versions in force during that time.\n\n")
     user_msg = f"<clauses>\n{chr(10).join(blocks)}\n</clauses>\n\n{date_note}Question: {question}"
     return [{"role": "system", "content": SYSTEM_PROMPT}, *history, {"role": "user", "content": user_msg}], label_map, removed
 
@@ -96,12 +99,18 @@ async def handle_policy_message(user: UserContext, conversation_id: uuid.UUID, q
     request_id = uuid.uuid4()
     start = time.perf_counter()
     as_of = parse_as_of(as_of_value, question)
-    history = await conversations.history_for_prompt(conversation_id)
+    turns = await conversations.recent_turns(conversation_id)
     await conversations.add_message(conversation_id, "user", question)
     await conversations.set_title_if_new(conversation_id, question)
 
     try:
-        retrieval: Retrieval = await search(user, search_query(question, history), llm, as_of=as_of)
+        query = search_query(question, turns)
+        retrieval: Retrieval = await search(user, query, llm, as_of=as_of)
+        if retrieval.not_in_force and query != question and len(question.split()) > 5:
+            # A full question, not a fragment like "And in 2026?": the policies named in the note
+            # must match it on its own, not only through the previous question.
+            alone = {o.doc_id for o in (await search(user, question, llm, as_of=as_of)).not_in_force}
+            retrieval.not_in_force = [o for o in retrieval.not_in_force if o.doc_id in alone]
     except Exception as e:  # noqa: BLE001
         yield "error", {"message": f"Search failed ({type(e).__name__}). Is Ollama running?"}
         await conversations.add_message(conversation_id, "assistant", "Search failed.", status="error")
@@ -123,11 +132,13 @@ async def handle_policy_message(user: UserContext, conversation_id: uuid.UUID, q
         log_event("answer", request_id=request_id, user_hash=user_hash(user.user_id), mode="policy",
                   status="refused", gate=retrieval.best_similarity, latency_ms=latency, chunks=len(chunk_ids))
         yield "refused", {"message_id": mid, "content": answer, "searched": retrieval.searched,
-                          "as_of": as_of, "best_similarity": retrieval.best_similarity, "latency_ms": latency}
+                          "as_of": str(as_of) if as_of else None, "best_similarity": retrieval.best_similarity, "latency_ms": latency}
         return
 
+    # Without this, the model can repeat a figure from an earlier answer whose policy the date rules out.
+    history = conversations.as_history(turns, retrieval.versions)
     messages, label_map, removed = build_messages(question, retrieval.hits, history, as_of)
-    yield "sources", {"sources": list(label_map.values()), "as_of": as_of}
+    yield "sources", {"sources": list(label_map.values()), "as_of": str(as_of) if as_of else None}
 
     result = None
     try:
