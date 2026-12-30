@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1008
+Name of deceased: Kabir Joshi
+Date of death: 2026-07-19
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

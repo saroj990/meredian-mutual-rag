@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1003
+Name: Saanvi Iyer
+PAN: KSRLZ8353K
+Verified against original: yes

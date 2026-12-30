@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1005
+Name: Vivaan Rao
+PAN: NRCFQ7580T
+Verified against original: yes

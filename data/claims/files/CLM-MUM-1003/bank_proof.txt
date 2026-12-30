@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1003
+Account holder: Saanvi Iyer
+Account number: 229163414222
+Cancelled cheque received: yes

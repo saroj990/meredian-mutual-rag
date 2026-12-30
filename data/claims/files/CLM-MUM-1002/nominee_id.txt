@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1002
+Name: Diya Malhotra
+PAN: UWGMD9974Y
+Verified against original: yes

@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3004
+Account holder: Diya Bhatia
+Account number: 703651898398
+Cancelled cheque received: yes

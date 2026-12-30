@@ -1,22 +1,22 @@
-# Meridian Mutual claims assistant: local POC.
+# SBI Life claims assistant: local POC.
 # Ollama runs on the Mac (not in Docker) so it can use the Apple GPU.
 
-name: meridian
+name: sbi-life
 
 services:
   postgres:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_DB: meridian
-      POSTGRES_USER: meridian_admin
-      POSTGRES_PASSWORD: meridian_admin_local
+      POSTGRES_DB: sbilife
+      POSTGRES_USER: sbilife_admin
+      POSTGRES_PASSWORD: sbilife_admin_local
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${DB_PORT:-55433}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U meridian_admin -d meridian"]
+      test: ["CMD-SHELL", "pg_isready -U sbilife_admin -d sbilife"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -24,7 +24,7 @@ services:
   app:
     build: .
     environment:
-      DATABASE_URL: postgresql://meridian_app:meridian_app_local@postgres:5432/meridian
+      DATABASE_URL: postgresql://sbilife_app:sbilife_app_local@postgres:5432/sbilife
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       CHAT_MODEL: ${CHAT_MODEL:-qwen3:8b}
       EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
@@ -35,7 +35,7 @@ services:
       - ./data:/app/data
       - ./eval:/app/eval
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${APP_PORT:-8001}:8000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

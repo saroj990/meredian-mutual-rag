@@ -1,0 +1,7 @@
+POLICY DOCUMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4001
+Policy number: DEMO-DEL-821149
+Plan: Demo Pension Plan
+Issue date: 2017-04-04
+Sum assured: Rs. 0
+Original received: yes

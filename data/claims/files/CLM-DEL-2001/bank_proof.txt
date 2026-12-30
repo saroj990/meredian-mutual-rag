@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2001
+Account holder: Reyansh Joshi
+Account number: 364875595771
+Cancelled cheque received: yes

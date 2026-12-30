@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4004
+Name of deceased: Vihaan Deshmukh
+Date of death: 2026-12-04
+Place of death: Capital Demo Hospital, Saket
+Issued by: Demo Municipal Corporation

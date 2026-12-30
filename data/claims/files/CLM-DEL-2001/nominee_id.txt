@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2001
+Name: Reyansh Joshi
+PAN: EPDNQ6177C
+Verified against original: yes

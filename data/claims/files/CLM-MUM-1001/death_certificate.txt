@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1001
+Name of deceased: Advait Bhatia
+Date of death: 2026-12-08
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

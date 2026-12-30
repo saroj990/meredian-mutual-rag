@@ -1,17 +1,17 @@
-.PHONY: help check-ollama up down logs reset dev sample-policies ingest test eval psql
+.PHONY: help check-ollama up down logs reset dev claims-data ingest test eval psql
 
 COMPOSE := docker compose
 RUN := $(COMPOSE) run --rm app
 
 help:
 	@echo "make check-ollama     check Ollama is running and the models are pulled"
-	@echo "make up               build and start the app at http://localhost:8000"
+	@echo "make up               build and start the app at http://localhost:8001"
 	@echo "make down             stop the containers"
 	@echo "make logs             follow the app logs"
 	@echo "make reset            stop and delete the database (all documents and chats)"
 	@echo "make dev              run the React dev server with hot reload (http://localhost:5173)"
-	@echo "make sample-policies  regenerate the sample policy PDFs"
-	@echo "make ingest           load all sample policies without the UI"
+	@echo "make claims-data      regenerate the synthetic claims"
+	@echo "make ingest           load the policy PDFs in data/policies"
 	@echo "make test             fast tests, no model needed"
 	@echo "make eval             full evaluation with the local model (15-20 min)"
 	@echo "make psql             open a database shell"
@@ -24,7 +24,7 @@ check-ollama:
 
 up: check-ollama
 	$(COMPOSE) up -d --build
-	@echo "Open http://localhost:8000"
+	@echo "Open http://localhost:8001"
 
 down:
 	$(COMPOSE) down
@@ -34,13 +34,13 @@ logs:
 
 reset:
 	$(COMPOSE) down -v
-	rm -rf data/storage
+	rm -rf data/storage-sbi
 
 dev:
 	cd web && npm install && npm run dev
 
-sample-policies:
-	$(RUN) python data/sample_policies/generate.py
+claims-data:
+	$(RUN) python data/claims/generate_claims.py
 
 ingest:
 	$(RUN) python -m claims_assistant.ingestion.cli
@@ -52,4 +52,4 @@ eval:
 	$(RUN) python eval/run_eval.py
 
 psql:
-	$(COMPOSE) exec postgres psql -U meridian_admin -d meridian
+	$(COMPOSE) exec postgres psql -U sbilife_admin -d sbilife

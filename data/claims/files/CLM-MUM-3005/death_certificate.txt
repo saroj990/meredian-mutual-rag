@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3005
+Name of deceased: Dhruv Rao
+Date of death: 2026-12-02
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

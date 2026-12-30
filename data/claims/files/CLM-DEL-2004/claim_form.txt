@@ -1,15 +1,15 @@
-CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+CLAIM FORM (SYNTHETIC TEST DATA)
 Claim number: CLM-DEL-2004
-Policy number: POL-DEL-MOT-105191
-Insured: Ishita Menon
-Mobile: +91 9460060835
-Email: ishita.menon@example.com
-PAN: NCRJS4292H
-Vehicle: Maruti Swift, 1197 cc, registration DL-3C-DM-7454
-Date and time of loss: 2024-07-31, about 16:20
-Place of loss: Vikas Marg
-Description by the insured: While parking, the car hit a pillar.
-Vehicle now at: Ring Road Motors, Lajpat Nagar
-Estimate from garage: Rs. 95,000
-Bank account for payment: 952571347660 (IFSC DEMO0001234)
-Declaration: I declare that the information above is true. Signed, Ishita Menon.
+Claim type: Death
+Policy number: DEMO-DEL-624380
+Plan: Demo Term Plan
+Life assured: Vivaan Verma
+Claimant: Ishita Rao (uncle of the nominee)
+Mobile: +91 9154094810
+Email: ishita.rao@example.com
+PAN: FGKWK9701G
+Bank account for payment: 590871644057 (IFSC DEMO0001234)
+Date of event: 2026-12-06
+Cause stated by the claimant: Pneumonia
+Amount claimed: Rs. 50,00,000
+Declaration: the information above is true. Signed, Ishita Rao.

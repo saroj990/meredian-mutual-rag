@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1008
+Account holder: Navya Verma
+Account number: 863769118139
+Cancelled cheque received: yes

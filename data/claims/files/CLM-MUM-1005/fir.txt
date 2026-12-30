@@ -1,0 +1,5 @@
+FIR (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1005
+Police station: Demo Police Station
+Regarding: death of Myra Pillai on 2026-12-01
+Reported as: Reported as suicide

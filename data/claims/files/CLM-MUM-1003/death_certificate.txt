@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1003
+Name of deceased: Zoya Joshi
+Date of death: 2026-12-05
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

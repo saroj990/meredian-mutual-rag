@@ -1,50 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, stream } from "../api";
-import type { ClaimCard, Conversation, Message, Mode, User } from "../types";
+import type { ClaimCard, Conversation, Language, Message, Mode, User } from "../types";
+import ClaimHeader from "./ClaimHeader";
 import MessageBubble from "./MessageBubble";
 
 const MODES: { mode: Mode; label: string; hint: string }[] = [
   { mode: "policy", label: "Policy Q&A", hint: "Questions about policy wordings, answered with clause citations." },
   { mode: "summary", label: "Claim summary", hint: "A summary of one claim file, with the document each point came from." },
   { mode: "status", label: "Status", hint: "Claim status and payments, from the claims system." },
-  { mode: "draft", label: "Draft email", hint: "A draft customer email for you to edit and send yourself." },
+  { mode: "draft", label: "Draft email", hint: "A draft email to the claimant for you to edit and send yourself." },
 ];
 
 const QUICK: Record<string, string[]> = {
   status: ["What is the current status of this claim, and what has been paid?", "When did the status last change?"],
-  summary: ["Summarise this claim file.", "Which documents are still missing?", "What does the latest email from the customer say?"],
-  draft: ["Draft an email to the customer with an update on this claim.", "Draft a reply to the customer's latest email.",
-          "Draft an email asking the customer for any missing documents."],
+  summary: ["Summarise this claim file.", "Which checks need attention, and why?", "Which documents are still missing?"],
+  draft: ["Draft an email to the claimant with an update on this claim.", "Draft a reply to the claimant's latest email.",
+          "Draft an email asking the claimant for any missing documents."],
 };
 
-const inr = (n: number) => "Rs. " + n.toLocaleString("en-IN");
-
-function ClaimHeader({ card }: { card: ClaimCard }) {
-  return (
-    <div className="claim-card">
-      <div><span className="muted small">Claim</span><strong>{card.claim_id}</strong></div>
-      <div><span className="muted small">Status</span><strong>{card.status}</strong></div>
-      <div><span className="muted small">Insured</span>{card.insured}</div>
-      <div><span className="muted small">Product</span>{card.product_line} · {card.branch}</div>
-      <div><span className="muted small">Date of loss</span>{card.date_of_loss}</div>
-      <div><span className="muted small">Claimed / approved / paid</span>
-        {inr(card.amount_claimed)} / {card.amount_approved ? inr(card.amount_approved) : "–"} / {inr(card.paid)}</div>
-      <div><span className="muted small">Policy wording</span>{card.policy.doc_id} v{card.policy.version}</div>
-    </div>
-  );
-}
-
 const EXAMPLES: Record<string, string[]> = {
-  Motor: [
-    "What is the compulsory deductible for a 1200 cc car?",
-    "What was the towing limit for a car accident on 5 December 2023?",
-    "Is a scooter covered while it is used for paid food delivery?",
-  ],
-  Health: [
-    "What is the room rent limit under the individual health policy?",
-    "What are the maternity limits under the family floater policy?",
-  ],
-  Home: ["How much cover is there for jewellery under the home policy?"],
+  Term: ["Is death by suicide covered in the first year?"],
+  Savings: ["When does the policy become paid-up?"],
+  ULIP: ["What happens if I stop paying premiums in the lock-in period?"],
+  Pension: ["What are the annuity options at vesting?"],
+  Child: ["Are future premiums waived if the parent dies?"],
+  Group: ["When does cover end for a member who leaves the employer?"],
 };
 
 export default function AssistantPage({ user }: { user: User }) {
@@ -113,6 +93,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [asOf, setAsOf] = useState("");
+  const [language, setLanguage] = useState<Language>(() => (localStorage.getItem("language") === "hi" ? "hi" : "en"));
   const [claimId, setClaimId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -163,7 +144,7 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
       }
       setInput("");
       setMessages((p) => [...p, { role: "user", content }, { role: "assistant", content: "", streaming: true }]);
-      await stream(`/api/conversations/${conv.conversation_id}/messages`, { content, as_of: asOf || null }, {
+      await stream(`/api/conversations/${conv.conversation_id}/messages`, { content, as_of: asOf || null, language }, {
         sources: (d) => patchLast({ sources: d.sources }),
         token: (d) => patchLast((m) => ({ content: m.content + d.text })),
         done: (d) => patchLast({ ...d, streaming: false }),
@@ -221,11 +202,22 @@ function ChatView({ user, conversation, mode, onCreated, onActivity }: {
       {error && <div className="banner error">{error}</div>}
       <div className="composer">
         {mode === "policy" && (
-          <label className="extra" title="Optional. Picks the policy version in force on this date.">
-            Date of loss
+          <label className="extra" title="Optional. A policy keeps the terms it was issued with, so this picks the version sold on that date.">
+            Policy start date
             <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} />
           </label>
         )}
+        <label className="extra" title="A question typed in Hindi is always answered in Hindi.">
+          Answer in
+          <select value={language} onChange={(e) => {
+            const l = e.target.value as Language;
+            setLanguage(l);
+            localStorage.setItem("language", l);
+          }}>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
         {needsClaim && (
           <label className="extra">
             Claim ID

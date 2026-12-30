@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1004
+Name of deceased: Anika Chauhan
+Date of death: 2026-08-02
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

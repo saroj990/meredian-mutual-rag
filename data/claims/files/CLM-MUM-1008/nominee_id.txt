@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1008
+Name: Navya Verma
+PAN: CEDZL5337R
+Verified against original: yes

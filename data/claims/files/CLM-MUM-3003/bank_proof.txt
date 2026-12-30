@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3003
+Account holder: Navya Chauhan
+Account number: 894933675151
+Cancelled cheque received: yes

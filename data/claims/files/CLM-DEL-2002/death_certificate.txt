@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2002
+Name of deceased: Kabir Joshi
+Date of death: 2026-09-05
+Place of death: Capital Demo Hospital, Saket
+Issued by: Demo Municipal Corporation

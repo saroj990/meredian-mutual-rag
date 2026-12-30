@@ -1,9 +1,10 @@
-From: ishita.rao@example.com
-To: claims.mum@meridian-mutual.example
-Date: 2024-05-10
-Subject: CLM-MUM-1002 documents
+From: diya.malhotra@example.com
+To: claims.mum@claims-demo.example
+Date: 2026-11-26
+Subject: Why is this taking time
 
-Dear Sir/Madam,
-Please find attached the copy of my driving licence, the RC and the garage estimate for my claim. Please let me know if anything else is needed. You can call me on +91 9410965605.
+Dear claims team,
+It has been some time since I sent the papers. Which documents do you still need from me?
+You can call me on +91 9724488420.
 Regards,
-Ishita Rao
+Diya Malhotra

@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
 _startup_hooks: list = []
 _shutdown_hooks: list = []
 
-app = FastAPI(title="Meridian Mutual Claims Assistant (POC)", lifespan=lifespan)
+app = FastAPI(title="SBI Life Claims Assistant (POC)", lifespan=lifespan)
 
 
 @app.exception_handler(Exception)

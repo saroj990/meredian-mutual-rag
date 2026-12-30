@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1001
+Name: Anika Iyer
+PAN: CTPBU3028H
+Verified against original: yes

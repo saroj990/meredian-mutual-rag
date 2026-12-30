@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3006
+Name of deceased: Vivaan Chauhan
+Date of death: 2026-11-30
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

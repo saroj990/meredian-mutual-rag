@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1002
+Account holder: Diya Malhotra
+Account number: 718744967223
+Cancelled cheque received: yes

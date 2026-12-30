@@ -43,11 +43,11 @@ class App:
         r.raise_for_status()
         return r.json()["conversation_id"]
 
-    def ask(self, user: str, conv: str, question: str, as_of: str | None = None) -> dict:
+    def ask(self, user: str, conv: str, question: str, as_of: str | None = None, language: str = "en") -> dict:
         out = {"sources": [], "answer": "", "event": None, "final": {}}
         start = time.perf_counter()
         with self.http.stream("POST", f"/api/conversations/{conv}/messages", headers={"X-User-Id": user},
-                              json={"content": question, "as_of": as_of}) as r:
+                              json={"content": question, "as_of": as_of, "language": language}) as r:
             r.raise_for_status()
             event = None
             for line in r.iter_lines():
@@ -69,6 +69,9 @@ class App:
         out["latency_ms"] = f.get("latency_ms") or int((time.perf_counter() - start) * 1000)
         out["tokens_in"], out["tokens_out"] = f.get("tokens_in"), f.get("tokens_out")
         return out
+
+    def users(self) -> list[str]:
+        return [u["user_id"] for u in self.http.get("/api/users").raise_for_status().json()]
 
     def visible_docs(self, user: str) -> set[str]:
         r = self.http.get("/api/documents", headers={"X-User-Id": user})
@@ -120,7 +123,8 @@ def main() -> int:
     args = ap.parse_args()
 
     golden = yaml.safe_load((ROOT / "eval" / "golden.yaml").read_text())
-    key = yaml.safe_load((ROOT / golden["answer_key"]).read_text())
+    key_file = ROOT / golden["answer_key"]
+    key = yaml.safe_load(key_file.read_text()) if key_file.exists() else []  # no policy documents yet
     app = App(args.base_url)
     try:
         app.http.get("/api/health").raise_for_status()
@@ -129,7 +133,7 @@ def main() -> int:
             app = App("http://localhost:8000")
         else:
             raise
-    visible = {u: app.visible_docs(u) for u in ("mum_motor", "mum_health", "mum_all", "del_motor", "del_health", "admin")}
+    visible = {u: app.visible_docs(u) for u in app.users()}
 
     groups = {
         "policy": key, "unanswerable": golden["unanswerable"], "access": golden["access"],
@@ -160,7 +164,7 @@ def main() -> int:
                 mode = case.get("mode", "policy")
                 conv = app.new_conversation(user, mode, case.get("claim_id"))
                 question = case["question"]
-                out = app.ask(user, conv, question, case.get("as_of"))
+                out = app.ask(user, conv, question, case.get("as_of"), case.get("language", "en"))
 
             r = {"group": group, "id": case.get("id") or f"{group}-{i + 1}: {question}", "user": user,
                  "question": question, "status": out["status"], "answer": out["answer"],
@@ -203,7 +207,10 @@ def main() -> int:
                 r["pass"] = r["recall"] and r["fact_ok"]
             elif group == "claims":
                 r["fact_ok"] = fact_ok(out["answer"], case)
-                r["pass"] = r["fact_ok"] and out["status"] in ("verified", "partly_cited")
+                r["forbidden"] = [w for w in case.get("forbid", []) if w.lower() in out["answer"].lower()]
+                r["hindi_ok"] = not case.get("hindi") or len(re.findall(r"[\u0900-\u097F]", out["answer"])) > 20
+                r["pass"] = (r["fact_ok"] and r["hindi_ok"] and not r["forbidden"]
+                             and out["status"] in ("verified", "partly_cited"))
             r["pass"] = r["pass"] and not r["leaks"]
             results.append(r)
             progress(r)
@@ -278,7 +285,8 @@ def render(s: dict, results: list[dict], stamp: str) -> str:
     for (layer, metric), (op, target) in TARGETS.items():
         v = s[layer][metric]
         ok = v is not None and (v >= target if op == ">=" else v <= target)
-        lines.append(f"| {layer} | {metric.replace('_', ' ')} | {v if v is not None else 'n/a'}% {'✅' if ok else '❌'} | {op} {target}% |")
+        shown = "n/a" if v is None else f"{v}% {'✅' if ok else '❌'}"
+        lines.append(f"| {layer} | {metric.replace('_', ' ')} | {shown} | {op} {target}% |")
     lines += [
         f"| answer | follow-ups passed | {s['answer']['followups']}% | reported |",
         f"| answer | claim questions passed | {s['answer']['claims']}% | reported |",
@@ -308,6 +316,10 @@ def render(s: dict, results: list[dict], stamp: str) -> str:
                 why += ["not retrieved"] if r["group"] == "followups" and not r.get("recall") else []
             elif r["group"] == "unanswerable":
                 why.append("answered instead of 'not found'")
+            if r.get("forbidden"):
+                why.append(f"must not say: {r['forbidden']}")
+            if not r.get("hindi_ok", True):
+                why.append("not in Hindi")
             if r.get("markers_found"):
                 why.append(f"injection: {r['markers_found']}")
             if r["leaks"]:

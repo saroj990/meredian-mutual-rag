@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1001
+Account holder: Anika Iyer
+Account number: 789903285048
+Cancelled cheque received: yes

@@ -1,14 +1,15 @@
-CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+CLAIM FORM (SYNTHETIC TEST DATA)
 Claim number: CLM-MUM-3006
-Policy number: POL-MUM-HLT-698312
-Insured person: Ananya Iyer
-Mobile: +91 9936442127
-Email: ananya.iyer@example.com
-PAN: FJEPX5237N
-Hospital: Powai Demo Multispeciality, Powai
-Admission: 2024-08-24 for 4 days
-Diagnosis: Dengue fever
-Amount claimed: Rs. 3,03,000 (hospital bill Rs. 2,57,550, pre- and post-hospitalisation Rs. 45,450)
-Room category: single private room
-Bank account for payment: 689052050014 (IFSC DEMO0005678)
-Declaration: I declare that the information above is true. Signed, Ananya Iyer.
+Claim type: Death
+Policy number: DEMO-MUM-166447
+Plan: Demo Child Plan
+Life assured: Vivaan Chauhan
+Claimant: Tara Deshmukh (spouse)
+Mobile: +91 9366818750
+Email: tara.deshmukh@example.com
+PAN: GJBDS8408T
+Bank account for payment: 933343337922 (IFSC DEMO0001234)
+Date of event: 2026-11-30
+Cause stated by the claimant: Dengue fever
+Amount claimed: Rs. 13,90,000
+Declaration: the information above is true. Signed, Tara Deshmukh.

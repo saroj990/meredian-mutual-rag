@@ -22,3 +22,7 @@ web/tsconfig.tsbuildinfo
 # Local working notes (not committed)
 docs/CODE_WORKFLOW.md
 docs/DEMO_SCRIPT.md
+
+# Policy PDFs are added locally
+data/policies/*.pdf
+data/storage-sbi/

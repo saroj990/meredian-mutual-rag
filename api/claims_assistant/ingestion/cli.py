@@ -2,7 +2,7 @@
 
     python -m claims_assistant.ingestion.cli [metadata.csv]
 
-Defaults to data/sample_policies/metadata.csv. Files already indexed unchanged are
+Defaults to data/policies/metadata.csv. Files already indexed unchanged are
 skipped; changed files replace the indexed version.
 """
 
@@ -54,5 +54,7 @@ async def main(csv_path: Path) -> int:
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else settings.data_dir / "sample_policies" / "metadata.csv"
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else settings.data_dir / "policies" / "metadata.csv"
+    if not path.exists():
+        sys.exit(f"No policy documents to load yet: {path} not found. See data/policies/README.md.")
     sys.exit(asyncio.run(main(path)))

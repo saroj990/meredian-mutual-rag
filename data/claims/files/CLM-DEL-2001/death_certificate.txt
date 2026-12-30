@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2001
+Name of deceased: Shaurya Saxena
+Date of death: 2026-11-20
+Place of death: Capital Demo Hospital, Saket
+Issued by: Demo Municipal Corporation

@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2004
+Name of deceased: Vivaan Verma
+Date of death: 2026-12-06
+Place of death: Capital Demo Hospital, Saket
+Issued by: Demo Municipal Corporation

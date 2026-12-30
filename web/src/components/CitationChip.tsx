@@ -11,7 +11,7 @@ export default function CitationChip({ n, source, invalid }: { n: number | strin
   const [clause, setClause] = useState<Clause | null>(null);
   const [error, setError] = useState<string | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
-  const isClaim = source?.kind === "claim_record" || source?.kind === "claim_document";
+  const isClaim = source?.kind === "claim_record" || source?.kind === "claim_document" || source?.kind === "claim_checks";
 
   useEffect(() => {
     if (!open) return;
@@ -52,9 +52,9 @@ export default function CitationChip({ n, source, invalid }: { n: number | strin
           <div className="crumb">{source.breadcrumb}</div>
           <div className="small muted">
             {isClaim
-              ? source.kind === "claim_record" ? "From the claims system" : "Claim document (from the customer or a third party; masked)"
+              ? source.kind === "claim_record" ? "From the claims system" : source.kind === "claim_checks" ? "Calculated from the claim record" : "Claim document (from the customer or a third party; masked)"
               : <>Version {source.version} · page {source.page}
-                  {clause && ` · in force ${clause.effective_from} to ${clause.effective_to ?? "now"}`}</>}
+                  {clause && ` · sold ${clause.effective_from} to ${clause.effective_to ?? "now"}`}</>}
           </div>
           {!!source.instructions_removed && (
             <div className="small" style={{ color: "var(--amber)" }}>

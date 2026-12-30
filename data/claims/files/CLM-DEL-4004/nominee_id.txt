@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4004
+Name: Vihaan Saxena
+PAN: REKZV3371B
+Verified against original: yes

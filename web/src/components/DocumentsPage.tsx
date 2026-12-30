@@ -49,12 +49,12 @@ export default function DocumentsPage() {
       <h2>Document library</h2>
       <div className="card">
         {docs.length === 0 ? (
-          <p className="muted">No documents yet. Upload the sample policies from data/sample_policies.</p>
+          <p className="muted">No documents yet. Drop the policy PDFs above to add them.</p>
         ) : (
           <table className="grid">
             <thead>
               <tr>
-                <th>Document</th><th>Version</th><th>Product</th><th>Branch</th><th>Effective</th>
+                <th>Document</th><th>Version</th><th>Product</th><th>Branch</th><th>Sold</th>
                 <th>Clauses</th><th>Indexed</th><th></th>
               </tr>
             </thead>

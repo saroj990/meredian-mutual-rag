@@ -1,0 +1,15 @@
+# Facts checked by hand against the SBI Life – eShield Next policy document (UIN 111N132V02).
+# Used by `make eval`. clause is the clause the answer must cite.
+- {id: en-suicide, user: mum_protection, question: "What is payable if the life assured dies by suicide in the first year?", doc_id: 111N132, version: V02, clause: II.17, expect_all: ["80%"]}
+- {id: en-grace, user: mum_protection, question: "What is the grace period for monthly and yearly premiums?", doc_id: 111N132, version: V02, clause: II.11, expect_all: ["15 days", "30 days"]}
+- {id: en-freelook, user: del_protection, question: "How long is the free look period?", doc_id: 111N132, version: V02, clause: IV.1, expect_all: ["30 days"]}
+- {id: en-surrender-regular, user: mum_protection, question: "Is there a surrender value for a regular premium policy?", doc_id: 111N132, version: V02, clause: II.12.2.1-12.2.3, expect_any: ["no surrender value", "not acquire", "do not have", "not have any", "no, "]}
+- {id: en-surrender-factor, user: mum_protection, question: "What is the surrender value factor in policy year 3 for a limited premium policy?", doc_id: 111N132, version: V02, clause: II.12.2.1-12.2.3, expect_all: ["40%"]}
+- {id: en-revival, user: mum_protection, question: "How long do I have to revive a lapsed policy?", doc_id: 111N132, version: V02, clause: II.13.1-13.5, expect_any: ["5 consecutive", "5 years", "five"]}
+- {id: en-loan, user: mum_protection, question: "Can the policyholder take a loan against the policy?", doc_id: 111N132, version: V02, clause: II.14, expect_any: ["not eligible", "no loan", "cannot"]}
+# II.8 and III.4 both say there is no maturity benefit; search finds III.4.
+- {id: en-maturity, user: mum_protection, question: "What is the maturity benefit?", doc_id: 111N132, version: V02, clause: III.4, expect_any: ["no maturity benefit", "not provide for a maturity benefit", "not have a maturity benefit"]}
+- {id: en-terminal, user: mum_protection, question: "What is the maximum terminal illness benefit?", doc_id: 111N132, version: V02, clause: II.5.1-5.2, expect_all: ["2,00,00,000"]}
+- {id: en-documents, user: mum_protection, question: "Which documents are needed for a death claim?", doc_id: 111N132, version: V02, clause: III.1.1-1.3, expect_all: ["death certificate", "bank account"]}
+- {id: hi-grace, user: mum_protection, question: "मासिक प्रीमियम के लिए ग्रेस पीरियड कितने दिन का है?", doc_id: 111N132, version: V02, clause: II.11, expect_all: ["15"]}
+- {id: hi-suicide, user: mum_protection, question: "पहले साल में आत्महत्या से मृत्यु होने पर कितना भुगतान मिलता है?", doc_id: 111N132, version: V02, clause: II.17, expect_all: ["80%"]}

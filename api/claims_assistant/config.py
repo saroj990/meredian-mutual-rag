@@ -13,7 +13,7 @@ def _env(name: str, default: str) -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = _env("DATABASE_URL", "postgresql://meridian_app:meridian_app_local@localhost:5432/meridian")
+    database_url: str = _env("DATABASE_URL", "postgresql://sbilife_app:sbilife_app_local@localhost:5432/sbilife")
     ollama_url: str = _env("OLLAMA_URL", "http://localhost:11434")
     chat_model: str = _env("CHAT_MODEL", "qwen3:8b")
     embed_model: str = _env("EMBED_MODEL", "nomic-embed-text")
@@ -46,7 +46,7 @@ class Settings:
 
     @property
     def storage_dir(self) -> Path:
-        return self.data_dir / "storage"
+        return self.data_dir / "storage-sbi"  # separate from the master branch's uploads
 
 
 settings = Settings()

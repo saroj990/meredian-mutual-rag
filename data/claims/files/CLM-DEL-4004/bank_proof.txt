@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4004
+Account holder: Vihaan Saxena
+Account number: 789398004869
+Cancelled cheque received: yes

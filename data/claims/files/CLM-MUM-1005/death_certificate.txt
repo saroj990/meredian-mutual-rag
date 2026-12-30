@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1005
+Name of deceased: Myra Pillai
+Date of death: 2026-12-01
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

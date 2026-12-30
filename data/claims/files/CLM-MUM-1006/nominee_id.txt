@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1006
+Name: Navya Chauhan
+PAN: KAEPT7049V
+Verified against original: yes

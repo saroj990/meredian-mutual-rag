@@ -6,33 +6,33 @@
 # role: "handler" or "admin" (admins can upload documents)
 
 users:
-  - user_id: mum_motor
-    name: Asha (Mumbai, Motor)
+  - user_id: mum_protection
+    name: Asha (Mumbai, Protection)
     branches: [MUM]
-    product_lines: [Motor]
+    product_lines: [Term, Group]
     role: handler
-  - user_id: mum_health
-    name: Rohan (Mumbai, Health)
+  - user_id: mum_savings
+    name: Rohan (Mumbai, Savings and ULIP)
     branches: [MUM]
-    product_lines: [Health]
+    product_lines: [Savings, ULIP, Child]
     role: handler
   - user_id: mum_all
     name: Meera (Mumbai, all products)
     branches: [MUM]
-    product_lines: [Motor, Health, Home]
+    product_lines: [Term, Savings, ULIP, Pension, Child, Group]
     role: handler
-  - user_id: del_motor
-    name: Vikram (Delhi, Motor)
+  - user_id: del_protection
+    name: Vikram (Delhi, Protection)
     branches: [DEL]
-    product_lines: [Motor]
+    product_lines: [Term, Group]
     role: handler
-  - user_id: del_health
-    name: Priya (Delhi, Health)
+  - user_id: del_savings
+    name: Priya (Delhi, Savings, ULIP and Pension)
     branches: [DEL]
-    product_lines: [Health]
+    product_lines: [Savings, ULIP, Child, Pension]
     role: handler
   - user_id: admin
     name: Admin (all branches, uploads)
     branches: [MUM, DEL]
-    product_lines: [Motor, Health, Home]
+    product_lines: [Term, Savings, ULIP, Pension, Child, Group]
     role: admin

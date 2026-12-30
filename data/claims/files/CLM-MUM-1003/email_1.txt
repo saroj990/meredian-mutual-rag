@@ -1,9 +1,10 @@
-From: ayaan.deshmukh@example.com
-To: claims.mum@meridian-mutual.example
-Date: 2025-02-24
-Subject: CLM-MUM-1003 documents
+From: saanvi.iyer@example.com
+To: claims.mum@claims-demo.example
+Date: 2026-12-15
+Subject: Claim papers
 
-Dear Sir/Madam,
-Please find attached the copy of my driving licence, the RC and the garage estimate for my claim. Please let me know if anything else is needed. You can call me on +91 9670930264.
+Dear claims team,
+I have attached the FIR. The post-mortem report will take another week.
+You can call me on +91 9716782763.
 Regards,
-Ayaan Deshmukh
+Saanvi Iyer

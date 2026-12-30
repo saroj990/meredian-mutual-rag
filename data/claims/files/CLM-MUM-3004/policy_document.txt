@@ -1,0 +1,7 @@
+POLICY DOCUMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3004
+Policy number: DEMO-MUM-407197
+Plan: Demo Unit-Linked Plan
+Issue date: 2023-10-06
+Sum assured: Rs. 7,50,000
+Original received: yes

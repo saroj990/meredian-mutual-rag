@@ -1,0 +1,7 @@
+POLICY DOCUMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4004
+Policy number: DEMO-DEL-239558
+Plan: Demo Savings Plan
+Issue date: 2014-02-25
+Sum assured: Rs. 9,00,000
+Original received: yes

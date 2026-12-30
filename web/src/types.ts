@@ -20,7 +20,7 @@ export type Citation = {
   page: number | null;
   breadcrumb: string;
   /** policy clause (default), or a claim's record or document */
-  kind?: "policy" | "claim_record" | "claim_document";
+  kind?: "policy" | "claim_record" | "claim_checks" | "claim_document";
   claim_id?: string;
   instructions_removed?: number;
 };
@@ -46,17 +46,41 @@ export type Message = {
   injection_leak?: boolean;
 };
 
+export type Language = "en" | "hi";
+
+export type ClaimCheck = {
+  id: string;
+  title: string;
+  result: "ok" | "attention" | "info";
+  detail: string;
+  basis: string;
+};
+
+export type Benefit = {
+  /** null when a product-specific figure is not known; `missing` says which */
+  amount: number | null;
+  formula: string;
+  lines: { label: string; amount: number }[];
+  notes: string[];
+  missing: string[];
+};
+
 export type ClaimCard = {
   claim_id: string;
+  claim_type: string;
+  policy_no: string;
   status: string;
   product_line: string;
   branch: string;
-  insured: string;
-  date_of_loss: string;
+  life_assured: string;
+  claimant: string;
+  nominees: { name: string; relationship: string; share_pct: number }[];
+  event_date: string;
   amount_claimed: number;
   amount_approved: number | null;
   paid: number;
-  policy: { doc_id: string; version: string };
+  policy: { plan: string; doc_id: string | null; version: string | null; issue_date: string; sum_assured: number };
+  assessment: { checks: ClaimCheck[]; benefit: Benefit; missing_documents: string[] };
   handler: string;
   documents: string[];
 };

@@ -1,0 +1,6 @@
+MEDICAL RECORDS (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1007
+Hospital: Seaview Demo Hospital, Bandra
+Patient: Dhruv Deshmukh
+Diagnosis: First heart attack
+First consultation for this condition: 2026-11-28

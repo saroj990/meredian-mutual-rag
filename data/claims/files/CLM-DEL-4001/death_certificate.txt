@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4001
+Name of deceased: Riya Chauhan
+Date of death: 2026-12-09
+Place of death: Capital Demo Hospital, Saket
+Issued by: Demo Municipal Corporation

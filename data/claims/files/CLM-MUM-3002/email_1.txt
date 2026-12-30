@@ -1,9 +1,10 @@
-From: kiara.naik@example.com
-To: health.mum@meridian-mutual.example
-Date: 2025-03-21
-Subject: CLM-MUM-3002 bills
+From: arjun.rao@example.com
+To: claims.mum@claims-demo.example
+Date: 2026-12-18
+Subject: Surrender amount
 
-Hello,
-I have uploaded the final hospital bill, the pharmacy bills and the discharge summary. Please process my claim soon.
-Thanks,
-Kiara Naik (+91 9654867725)
+Dear claims team,
+How much will I get if I surrender now, and will my loan be deducted?
+You can call me on +91 9962564799.
+Regards,
+Arjun Rao

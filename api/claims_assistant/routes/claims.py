@@ -24,6 +24,8 @@ async def claim_document(claim_id: str, doc_id: str, user: UserContext = Depends
     b = await claims.fetch_or_404(user, claim_id.upper())
     if doc_id == "record":
         return claims.record_text(b)
+    if doc_id == "checks":
+        return claims.assessment_text(claims.assess(b.claim))
     if doc_id not in {d["doc_id"] for d in b.claim["documents"]}:
         raise HTTPException(404, "Document not found")
     try:

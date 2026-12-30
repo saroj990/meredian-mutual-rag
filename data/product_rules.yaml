@@ -1,0 +1,43 @@
+# Rules used by the claim checks and the benefit calculator.
+#
+# The defaults are general Indian life insurance rules, NOT terms taken from an SBI Life policy document.
+# Before relying on them, confirm each one against the policy wording and the IRDAI text, then set product
+# overrides under `products`. A value of null means "not known": the app then says what is missing
+# instead of calculating.
+
+defaults:
+  # IRDAI Master Circular on life insurance products, 2024. Cover continues during the grace period.
+  grace_days: {monthly: 15, other: 30}
+  # Insurance Act 1938, Section 45: three years from issue, start of risk, revival or rider, whichever is latest.
+  early_claim_years: 3
+  # Common suicide clause. Within this many months of the start of risk or revival, the benefit is limited.
+  suicide_months: 12
+  suicide_premium_pct: 80
+  # Unit-linked policies: no payout before this many years.
+  ulip_lock_in_years: 5
+  # IRDAI Master Circular on Protection of Policyholders' Interests, 5 September 2024. Days from intimation.
+  turnaround_days: {death: 15, death_investigation: 45, surrender: 7}
+  # Minimum death benefit as a % of premiums paid (2019 product regulations). To confirm for each product.
+  death_floor_pct: 105
+  # Years of premium after which a savings policy becomes paid-up instead of lapsing. To confirm for each product.
+  paid_up_after_years: 2
+  # Guaranteed surrender value as a % of premiums paid, by completed policy year, e.g. {2: 30, 3: 35, 4: 50}.
+  # Product-specific, so it is left out until the policy documents are chosen.
+  guaranteed_surrender_pct: null
+
+# Overrides by document ID, for example:
+# products:
+#   111N000:
+#     paid_up_after_years: 1
+#     guaranteed_surrender_pct: {1: 0, 2: 30, 3: 35, 4: 50}
+products: {}
+
+# Documents each claim type needs. A generic list: replace with SBI Life's own checklist.
+required_documents:
+  Death: [claim_form, death_certificate, policy_document, nominee_id, bank_proof]
+  Maturity: [claim_form, policy_document, id_proof, bank_proof]
+  Surrender: [claim_form, policy_document, id_proof, bank_proof]
+  Rider: [claim_form, policy_document, medical_records, bank_proof]
+# Also needed when the death was an accident or a suicide, and for early death claims.
+unnatural_death_documents: [fir, post_mortem_report]
+early_claim_documents: [medical_records]

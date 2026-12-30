@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1005
+Account holder: Vivaan Rao
+Account number: 998236258174
+Cancelled cheque received: yes

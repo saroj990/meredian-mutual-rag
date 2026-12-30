@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4003
+Account holder: Reyansh Naik
+Account number: 100785798161
+Cancelled cheque received: yes

@@ -1,0 +1,7 @@
+POLICY DOCUMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1002
+Policy number: DEMO-MUM-162496
+Plan: Demo Term Plan
+Issue date: 2025-09-10
+Sum assured: Rs. 75,00,000
+Original received: yes

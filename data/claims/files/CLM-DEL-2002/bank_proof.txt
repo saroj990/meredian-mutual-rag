@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2002
+Account holder: Saanvi Malhotra
+Account number: 471101537127
+Cancelled cheque received: yes

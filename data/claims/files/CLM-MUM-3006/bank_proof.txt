@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3006
+Account holder: Tara Deshmukh
+Account number: 933343337922
+Cancelled cheque received: yes

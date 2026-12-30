@@ -34,7 +34,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <span className="brand-name">Meridian Mutual</span>
+          <span className="brand-name">SBI Life</span>
           <span className="brand-sub">Claims Assistant · local POC</span>
         </div>
         <nav className="tabs">

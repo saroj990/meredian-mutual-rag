@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4002
+Account holder: Arjun Rao
+Account number: 177370636646
+Cancelled cheque received: yes

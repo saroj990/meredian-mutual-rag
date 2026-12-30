@@ -5,8 +5,9 @@ keyword top-N (Postgres full-text) + vector top-N (pgvector, cosine)
   → retrieval gate: if nothing is relevant enough, answer "I don't know" without the model.
 
 Version selection:
-  - with a date of loss: the versions in force on that date;
-  - with only a month or year ("in 2026"): the versions in force at any time in it;
+  - a life policy keeps the terms it was issued with, so versions are picked by the policy's
+    start date, never by the date of death, maturity or surrender;
+  - with only a month or year ("bought in 2026"): the versions on sale at any time in it;
   - without one: the latest version of each document.
 """
 
@@ -39,13 +40,13 @@ MONTH_YEAR_RE = re.compile(r"\b(" + "|".join(MONTHS) + r")\b\.?,?\s+(20\d{2})\b"
 # A year alone counts only where it reads as a time ("for 2026?", "in 2023 for a car"), so that
 # "a 2022 Honda City" and "for 2000 cc" are not taken as dates.
 YEAR_RE = re.compile(
-    r"\b(?:in|for|during|of|since|year)\s+(?:the\s+)?(?:year\s+)?(20\d{2})"
+    r"\b(?:in|for|from|during|of|since|year)\s+(?:the\s+)?(?:year\s+)?(20\d{2})"
     r"(?=\s*(?:$|[?.,;:!)]|(?:for|on|in|under|the|to|and|or|if|is|was|what|does|did|when)\b))", re.I)
 
 
 @dataclass(frozen=True)
 class Period:
-    """When the loss happened: one day, or a whole month or year if that is all the user gave."""
+    """When the policy started: one day, or a whole month or year if that is all the user gave."""
     start: date
     end: date
 
@@ -69,7 +70,7 @@ def long_date(d: date) -> str:
 
 
 def period_in_text(text: str) -> Period | None:
-    """The date of loss written in the question: a full date, else a month and year, else a year."""
+    """The first date written in the text: a full date, else a month and year, else a year."""
     if d := date_in_text(text):
         return Period.day(d)
     if m := MONTH_YEAR_RE.search(text):
@@ -80,8 +81,24 @@ def period_in_text(text: str) -> Period | None:
     return None
 
 
+# Words that say a date is when the policy began. Other dates ("death on 10 January 2024") are ignored.
+START_RE = re.compile(r"\b(?:issued?|bought|purchased?|sold|taken|took|started?|starting|commenc\w+|inception|"
+                      r"policy (?:start )?date)\b", re.I)
+
+
+def start_period_in_text(text: str) -> Period | None:
+    """The policy start date written in the question, e.g. "a policy bought in 2023"."""
+    for m in START_RE.finditer(text):
+        # Up to the next event word, so "bought by a man who died in 2024" gives no start date.
+        after = re.split(r"\b(?:died|death|dies|matur\w+|surrender\w*|lapsed?|revived?|claim\w*)\b",
+                         text[m.end():m.end() + 45], maxsplit=1, flags=re.I)[0]
+        if p := period_in_text(after):
+            return p
+    return None
+
+
 def date_in_text(text: str) -> date | None:
-    """Find a date of loss written in the question, e.g. "on 10 January 2024"."""
+    """Find a full date in the text, e.g. "on 10 January 2024"."""
     for i, p in enumerate(DATE_PATTERNS):
         m = p.search(text)
         if not m:
@@ -136,7 +153,7 @@ class Retrieval:
     as_of: Period | None
     searched: list[str] = field(default_factory=list)  # documents in scope, for "here is where I looked"
     versions: set[str] = field(default_factory=set)  # the same documents, as "doc_id:version"
-    # Documents that match the question but have no version in force on the date of loss.
+    # Documents that match the question but have no version in force on the policy start date.
     not_in_force: list[OutOfForce] = field(default_factory=list)
 
 
@@ -146,8 +163,8 @@ COLUMNS = """c.chunk_id, c.doc_id, c.version, c.title, c.product_line, c.branch,
 
 def _version_filter(as_of: Period | None) -> tuple[str, dict]:
     if as_of:
-        return ("(c.effective_from <= %(loss_end)s AND (c.effective_to IS NULL OR c.effective_to >= %(loss_start)s))",
-                {"loss_start": as_of.start, "loss_end": as_of.end})
+        return ("(c.effective_from <= %(start_to)s AND (c.effective_to IS NULL OR c.effective_to >= %(start_from)s))",
+                {"start_from": as_of.start, "start_to": as_of.end})
     return ("""(c.doc_id, c.version) IN (
                  SELECT DISTINCT ON (doc_id) doc_id, version FROM documents
                  WHERE status = 'active' ORDER BY doc_id, effective_from DESC)""", {})
@@ -163,14 +180,22 @@ async def _ranked(conn, where: str, params: dict) -> tuple[list[Hit], float]:
             ORDER BY c.embedding <=> %(qvec)s::vector LIMIT %(n)s""",
         params,
     )).fetchall()
-    # Keyword search with OR between words, so natural questions still match.
+    # Keyword search with OR between words, so natural questions still match. A word counts for more the
+    # fewer clauses have it ("suicide" against "life" or "assured"), and double in the clause title.
     kw_rows = await (await conn.execute(
-        f"""WITH q AS (SELECT to_tsquery('english',
-                          replace(plainto_tsquery('english', %(q)s)::text, '&', '|')) AS tsq)
-            SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq) AS kw
-            FROM chunks c JOIN documents d USING (doc_id, version), q
-            WHERE {where} AND q.tsq::text <> '' AND c.tsv @@ q.tsq
-            ORDER BY kw DESC LIMIT %(n)s""",
+        f"""WITH scope AS MATERIALIZED (
+                SELECT {COLUMNS}, c.tsv, to_tsvector('english', coalesce(c.clause_title, '')) AS title_tsv,
+                       length(c.text) / avg(length(c.text)) OVER () AS rel_length, count(*) OVER () AS total
+                FROM chunks c JOIN documents d USING (doc_id, version) WHERE {where}),
+            words AS (SELECT quote_literal(w)::tsquery AS w
+                      FROM unnest(tsvector_to_array(to_tsvector('english', %(q)s))) AS w),
+            weights AS (SELECT w, ln(1 + max(total)::float / count(*)) AS weight
+                        FROM words JOIN scope ON tsv @@ w GROUP BY w)
+            SELECT {COLUMNS.replace('c.', '')},
+                   sum(weight * CASE WHEN title_tsv @@ w THEN 2 ELSE 1 END) / (0.75 + 0.25 * max(rel_length)) AS kw
+            FROM scope JOIN weights ON tsv @@ w
+            GROUP BY {COLUMNS.replace('c.', '')}
+            ORDER BY kw DESC, chunk_id LIMIT %(n)s""",
         params,
     )).fetchall()
 
@@ -192,10 +217,10 @@ async def _ranked(conn, where: str, params: dict) -> tuple[list[Hit], float]:
     return sorted(hits.values(), key=lambda h: h.score, reverse=True), best
 
 
-# A document none of whose versions is in force on the date of loss.
+# A document none of whose versions is in force on the policy start date.
 NO_VERSION_IN_FORCE = """NOT EXISTS (
     SELECT 1 FROM documents d2 WHERE d2.doc_id = c.doc_id AND d2.status = 'active'
-      AND d2.effective_from <= %(loss_end)s AND (d2.effective_to IS NULL OR d2.effective_to >= %(loss_start)s))"""
+      AND d2.effective_from <= %(start_to)s AND (d2.effective_to IS NULL OR d2.effective_to >= %(start_from)s))"""
 
 
 async def search(user: UserContext, query: str, llm: LLMClient, as_of: Period | None = None,
@@ -216,7 +241,7 @@ async def search(user: UserContext, query: str, llm: LLMClient, as_of: Period | 
         ranked, best = await _ranked(conn, where, params)
         ranked = ranked[:top_k]
         if as_of and docs is None:
-            # Search again with the documents the date of loss left out entirely, and
+            # Search again with the documents the start date left out entirely, and
             # report those that would have made the top results.
             wide, _ = await _ranked(
                 conn, f"d.status = 'active' AND {acl_sql} AND ({ver_sql} OR {NO_VERSION_IN_FORCE})", params)
@@ -251,4 +276,4 @@ def parse_as_of(value: str | None, question: str) -> Period | None:
             return Period.day(datetime.strptime(value, "%Y-%m-%d").date())
         except ValueError:
             pass
-    return period_in_text(question)
+    return start_period_in_text(question)

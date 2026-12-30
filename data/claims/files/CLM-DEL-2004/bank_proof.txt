@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2004
+Account holder: Ishita Rao
+Account number: 590871644057
+Cancelled cheque received: yes

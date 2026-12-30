@@ -1,15 +1,15 @@
-CLAIM FORM - MOTOR OWN DAMAGE (SYNTHETIC TEST DATA)
+CLAIM FORM (SYNTHETIC TEST DATA)
 Claim number: CLM-DEL-2003
-Policy number: POL-DEL-MOT-294355
-Insured: Kabir Kapoor
-Mobile: +91 9814282776
-Email: kabir.kapoor@example.com
-PAN: NSXKV4968Y
-Vehicle: Maruti Swift, 1197 cc, registration DL-3C-DM-5312
-Date and time of loss: 2024-11-17, about 17:20
-Place of loss: NH-48 near Mahipalpur
-Description by the insured: While parking, the car hit a pillar.
-Vehicle now at: Yamuna Auto Hub, Mayur Vihar
-Estimate from garage: Rs. 1,35,000
-Bank account for payment: 148503316910 (IFSC DEMO0001234)
-Declaration: I declare that the information above is true. Signed, Kabir Kapoor.
+Claim type: Rider
+Policy number: DEMO-DEL-525667
+Plan: Demo Term Plan
+Life assured: Advait Iyer
+Claimant: Advait Iyer (self)
+Mobile: +91 9462902921
+Email: advait.iyer@example.com
+PAN: TQQYA7297L
+Bank account for payment: 785122161548 (IFSC DEMO0001234)
+Date of event: 2026-12-01
+Cause stated by the claimant: Permanent disability after a fall
+Amount claimed: Rs. 20,00,000
+Declaration: the information above is true. Signed, Advait Iyer.

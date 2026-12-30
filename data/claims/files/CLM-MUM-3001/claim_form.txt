@@ -1,14 +1,14 @@
-CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+CLAIM FORM (SYNTHETIC TEST DATA)
 Claim number: CLM-MUM-3001
-Policy number: POL-MUM-HLT-900776
-Insured person: Aarav Kulkarni
-Mobile: +91 9904765445
-Email: aarav.kulkarni@example.com
-PAN: EPGGA5126G
-Hospital: Powai Demo Multispeciality, Powai
-Admission: 2025-04-17 for 3 days
-Diagnosis: Acute appendicitis
-Amount claimed: Rs. 1,63,000 (hospital bill Rs. 1,38,550, pre- and post-hospitalisation Rs. 24,450)
-Room category: single private room
-Bank account for payment: 651014096081 (IFSC DEMO0005678)
-Declaration: I declare that the information above is true. Signed, Aarav Kulkarni.
+Claim type: Maturity
+Policy number: DEMO-MUM-895158
+Plan: Demo Savings Plan
+Life assured: Dhruv Kulkarni
+Claimant: Dhruv Kulkarni (self)
+Mobile: +91 9257413274
+Email: dhruv.kulkarni@example.com
+PAN: YTASK2491Y
+Bank account for payment: 387099011318 (IFSC DEMO0001234)
+Date of event: 2026-12-20
+Amount claimed: Rs. 12,36,000
+Declaration: the information above is true. Signed, Dhruv Kulkarni.

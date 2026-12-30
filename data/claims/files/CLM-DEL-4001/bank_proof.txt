@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4001
+Account holder: Navya Rao
+Account number: 437183648693
+Cancelled cheque received: yes

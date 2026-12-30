@@ -14,6 +14,8 @@ How it works:
    named after the heading.
 5. Chunks longer than MAX_CHARS are split into parts: 2.3#1, 2.3#2.
 
+A life policy laid out in Parts A to G is read by parts_parser instead.
+
 If a document has fewer than MIN_CLAUSES numbered clauses, the result is flagged
 "fallback" so the upload page can warn that citations will be coarse.
 """
@@ -26,6 +28,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 import pymupdf
+
+from .parts_parser import is_parts_layout, parse_parts
 
 MAX_CHARS = 1800
 MIN_CLAUSES = 3
@@ -167,6 +171,14 @@ def parse(doc: pymupdf.Document, on_page=None) -> ParseResult:
     result = ParseResult(chunks=[], numbered_clauses=0, pages=doc.page_count, text_chars=text_chars, mode="clauses")
     if not lines:
         return result
+
+    if is_parts_layout(raw, doc.page_count):
+        for c in parse_parts(doc, raw):
+            result.chunks.extend(split_long(Chunk(**c)))
+        result.numbered_clauses = len(result.chunks)
+        if result.numbered_clauses >= MIN_CLAUSES:
+            return result
+        result.chunks, result.numbered_clauses = [], 0
 
     sizes = Counter(round(l.size) for l in lines)
     body_size = sizes.most_common(1)[0][0]

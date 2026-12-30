@@ -1,14 +1,14 @@
-CLAIM FORM - HEALTH REIMBURSEMENT (SYNTHETIC TEST DATA)
+CLAIM FORM (SYNTHETIC TEST DATA)
 Claim number: CLM-DEL-4002
-Policy number: POL-DEL-HLT-256148
-Insured person: Aarav Menon
-Mobile: +91 9518932250
-Email: aarav.menon@example.com
-PAN: UCMPJ1790J
-Hospital: Rajdhani Demo Medical Centre, Rohini
-Admission: 2024-08-18 for 5 days
-Diagnosis: Dengue fever
-Amount claimed: Rs. 3,78,000 (hospital bill Rs. 3,21,300, pre- and post-hospitalisation Rs. 56,700)
-Room category: general ward
-Bank account for payment: 156271415360 (IFSC DEMO0005678)
-Declaration: I declare that the information above is true. Signed, Aarav Menon.
+Claim type: Maturity
+Policy number: DEMO-DEL-581771
+Plan: Demo Unit-Linked Plan
+Life assured: Arjun Rao
+Claimant: Arjun Rao (self)
+Mobile: +91 9858840621
+Email: arjun.rao@example.com
+PAN: ZWENM1891E
+Bank account for payment: 177370636646 (IFSC DEMO0001234)
+Date of event: 2026-10-15
+Amount claimed: Rs. 9,18,000
+Declaration: the information above is true. Signed, Arjun Rao.

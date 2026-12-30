@@ -4,7 +4,7 @@ import { api, ApiError } from "../api";
 import type { DocMeta, IngestJob } from "../types";
 
 const MAX_FILES = 10;
-const PRODUCT_LINES = ["Motor", "Health", "Home"];
+const PRODUCT_LINES = ["Term", "Savings", "ULIP", "Pension", "Child", "Group"];
 const BRANCHES = ["ALL", "MUM", "DEL"];
 
 type Row = {
@@ -101,13 +101,13 @@ export default function UploadForm({ onStarted }: { onStarted: (job: IngestJob) 
         <>
           <p className="muted small" style={{ marginTop: 12 }}>
             Check the details for each file. They decide who can see the document (product line, branch) and which
-            claims it applies to (effective dates). Values read from the PDF are pre-filled.
+            policies it applies to (the dates this version was sold). Values read from the PDF are pre-filled.
           </p>
           <table className="grid">
             <thead>
               <tr>
                 <th>File</th><th>Document ID</th><th>Title</th><th>Product</th><th>Branch</th>
-                <th>Version</th><th>Effective from</th><th>Effective to</th><th>UIN</th><th></th>
+                <th>Version</th><th>Sold from</th><th>Sold until</th><th>UIN</th><th></th>
               </tr>
             </thead>
             <tbody>

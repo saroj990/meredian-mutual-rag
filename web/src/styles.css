@@ -151,7 +151,8 @@ textarea, input, select { font: inherit; }
   border: 1px solid var(--border); border-radius: var(--radius);
 }
 .composer .extra { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-.composer .extra input { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; width: 150px; }
+.composer .extra input, .composer .extra select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; width: 150px; }
+.composer .extra select { width: 100px; background: #fff; }
 
 .feedback { display: inline-flex; gap: 4px; }
 .feedback button { background: none; border: 1px solid transparent; border-radius: 4px; padding: 0 4px; }
@@ -214,3 +215,22 @@ table.grid input.small { width: 110px; }
 }
 .claim-card > div { display: flex; flex-direction: column; }
 .pill.warn { background: #fff4e0; color: var(--amber); margin-left: 6px; }
+
+/* ---------- Claim checks and benefit ---------- */
+.assessment { background: var(--panel); border-bottom: 1px solid var(--border); font-size: 13px; flex-shrink: 0; }
+.assessment summary { padding: 9px 24px; cursor: pointer; }
+.assessment summary .pill { margin: 0 16px 0 8px; }
+.assessment-body { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; padding: 4px 24px 14px; max-height: 38vh; overflow-y: auto; }
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li { display: flex; gap: 8px; padding: 4px 0; line-height: 1.4; }
+.check-icon {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; font-size: 11px; font-weight: 700;
+  background: #eef1f6; color: var(--muted);
+}
+.check-icon.ok { background: #e3f4ea; color: var(--green); }
+.check-icon.attention { background: #fff4e0; color: var(--amber); }
+.benefit-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid #eef1f6; }
+.benefit-line span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.benefit p { margin: 6px 0 0; }
+.benefit .missing { color: var(--amber); }
+@media (max-width: 900px) { .assessment-body { grid-template-columns: 1fr; } }

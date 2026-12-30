@@ -17,7 +17,8 @@ LABEL_GROUP_RE = re.compile(r"\[\s*(C\d+(?:\s*[,;]\s*C\d+)*)\s*\]")
 LABEL_RE = re.compile(r"C\d+")
 NOT_FOUND_RE = re.compile(
     r"(couldn'?t|could not|can'?t|cannot|unable to) (find|locate|see)|not (covered|stated|mentioned|found) in the (clauses|policy wordings|documents)"
-    r"|(clauses|documents|wordings) (provided )?do not (say|mention|cover|address|state)",
+    r"|(clauses|documents|wordings) (provided )?do not (say|mention|cover|address|state)"
+    r"|नहीं मिल",  # Hindi: "could not find"
     re.I,
 )
 

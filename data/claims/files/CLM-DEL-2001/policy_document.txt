@@ -1,0 +1,7 @@
+POLICY DOCUMENT (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2001
+Policy number: DEMO-DEL-549145
+Plan: Demo Term Plan
+Issue date: 2017-09-18
+Sum assured: Rs. 60,00,000
+Original received: yes

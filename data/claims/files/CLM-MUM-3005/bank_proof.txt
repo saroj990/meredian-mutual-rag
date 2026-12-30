@@ -1,0 +1,5 @@
+BANK PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3005
+Account holder: Anika Bhatia
+Account number: 950420414481
+Cancelled cheque received: yes

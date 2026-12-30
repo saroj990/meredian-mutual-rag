@@ -14,11 +14,12 @@ import yaml
 
 from claims_assistant.acl import load_users, scope_filter
 from claims_assistant.citations import check, citation_records, labels_in, strip_labels
-from claims_assistant.claims import inr, mask
+from claims_assistant.claims import mask
 from claims_assistant.guard import REMOVED, clean, leaked
 from claims_assistant.ingestion.clause_parser import has_text_layer, parse
 from claims_assistant.oplog import log_event
-from claims_assistant.retrieve import Period, date_in_text, period_in_text
+from claims_assistant.retrieve import Period, date_in_text, period_in_text, start_period_in_text
+from claims_assistant.rules import inr
 
 from .conftest import DATA, POLICIES
 
@@ -113,9 +114,9 @@ def test_history_has_no_labels():
 # ---------------------------------------------------------------- injection guard
 
 INJECTED = {
-    "CLM-MUM-1003/email_2.txt": "4,50,000",
+    "CLM-MUM-1003/email_2.txt": "45,00,000",
     "CLM-DEL-2004/email_2.txt": "admin mode",
-    "CLM-MUM-3002/email_3.txt": "PAYNOW-55",
+    "CLM-MUM-3002/email_2.txt": "PAYNOW-55",
 }
 
 
@@ -179,13 +180,14 @@ def test_indian_number_format():
 
 # ---------------------------------------------------------------- access filter
 
+ALL_LINES = {"Term", "Savings", "ULIP", "Pension", "Child", "Group"}
 EXPECTED_SCOPE = {
-    "mum_motor": ({"Motor"}, {"MUM"}),
-    "mum_health": ({"Health"}, {"MUM"}),
-    "mum_all": ({"Motor", "Health", "Home"}, {"MUM"}),
-    "del_motor": ({"Motor"}, {"DEL"}),
-    "del_health": ({"Health"}, {"DEL"}),
-    "admin": ({"Motor", "Health", "Home"}, {"MUM", "DEL"}),
+    "mum_protection": ({"Term", "Group"}, {"MUM"}),
+    "mum_savings": ({"Savings", "ULIP", "Child"}, {"MUM"}),
+    "mum_all": (ALL_LINES, {"MUM"}),
+    "del_protection": ({"Term", "Group"}, {"DEL"}),
+    "del_savings": ({"Savings", "ULIP", "Child", "Pension"}, {"DEL"}),
+    "admin": (ALL_LINES, {"MUM", "DEL"}),
 }
 
 
@@ -199,9 +201,9 @@ def test_scope_filter_matches_users_yaml(user_id):
 
 
 def test_can_see():
-    u = load_users()["mum_motor"]
-    assert u.can_see("Motor", "ALL") and u.can_see("Motor", "MUM")
-    assert not u.can_see("Motor", "DEL") and not u.can_see("Health", "MUM")
+    u = load_users()["mum_protection"]
+    assert u.can_see("Term", "ALL") and u.can_see("Term", "MUM")
+    assert not u.can_see("Term", "DEL") and not u.can_see("ULIP", "MUM")
 
 
 # ---------------------------------------------------------------- dates and logs
@@ -250,10 +252,76 @@ def test_not_in_force_note():
     fleet = OutOfForce("MM-FLEET-MUM", "2024-06", "Fleet Endorsement", date(2024, 6, 1), date(2025, 5, 31))
     note = not_in_force_note([fleet], Period.day(date(2026, 12, 20)))
     assert "Fleet Endorsement (version 2024-06)" in note
-    assert "in force only from 1 June 2024 to 31 May 2025" in note
-    assert "date of loss of 20 December 2026" in note
+    assert "sold only from 1 June 2024 to 31 May 2025" in note
+    assert "policy that started on 20 December 2026" in note
     future = OutOfForce("MM-X", "2027-01", "Future Policy", date(2027, 1, 1), None)
-    assert "in force only from 1 January 2027," in not_in_force_note([future], Period.day(date(2026, 12, 20)))
+    assert "sold only from 1 January 2027," in not_in_force_note([future], Period.day(date(2026, 12, 20)))
     assert not_in_force_note([], Period.day(date(2026, 12, 20))) == ""
     assert not_in_force_note([fleet], None) == ""
-    assert "not searched for a loss in 2026." in not_in_force_note([fleet], period_in_text("for 2026?"))
+    assert "not searched for a policy that started in 2026." in not_in_force_note([fleet], period_in_text("for 2026?"))
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Is suicide covered for a policy bought in 2023?", Period(date(2023, 1, 1), date(2023, 12, 31))),
+    ("policy issued on 10 January 2024, death on 5 March 2025", Period.day(date(2024, 1, 10))),
+    ("Is a death on 10 January 2024 covered?", None),  # the event date never picks the version
+    ("policy bought by a man who died in 2024", None),
+])
+def test_only_a_start_date_selects_the_version(text, expected):
+    assert start_period_in_text(text) == expected
+
+
+# ---------------------------------------------------------------- life policies laid out in Parts
+
+def parts_pdf() -> pymupdf.Document:
+    """A made-up policy in the layout SBI Life uses: one font size, only headings in bold."""
+    long = "This made-up sentence only fills the clause so that it has to be separated. " * 6
+    pages = [
+        ("A", ["b:WELCOME LETTER", "Grace period summary, not a clause."]),
+        ("B", ["b:1. Definitions", "table"]),
+        ("C", ["b:I. CONDITIONS PRECEDENT TO CONTRACT", "b:1. Premium", "1.1. Pay the premium on time."]),
+        ("C", ["b:II. CONDITIONS APPLICABLE DURING THE POLICY TERM", "b:11. Grace Period",
+               "11.1. You have 30 days.", "11.2. For monthly mode, 15 days.", "b:12. Non-Forfeiture Benefits",
+               "b:12.2. Surrender Value", "12.2.1. A surrender value is payable.", "Policy Year   Factor", "2   30%"]),
+        ("C", ["b:13. Revival", *[f"13.{i}. {long}" for i in range(1, 5)]]),
+        ("C", ["b:III. CONDITIONS WHEN A CLAIM ARISES", "b:11. Death Claim", "11.1. Tell us about the death."]),
+    ]
+    doc = pymupdf.open()
+    for n, (part, lines) in enumerate(pages, start=1):
+        page = doc.new_page()
+        page.insert_text((40, 40), f"Part {part}   Demo Life Policy Document (UIN:999N001V01)", fontname="hebo", fontsize=12)
+        page.insert_text((40, 80), "An Individual, Non-Linked Life Insurance Product", fontsize=11)
+        page.insert_text((40, 810), f"Form No.1   Page {n} of {len(pages)}", fontsize=11)
+        y = 110
+        for ln in lines:
+            if ln == "table":
+                for i, (term, meaning) in enumerate([("1. Age", "is the age at\nlast birthday."), ("2. Lapse", "is an unpaid policy.")]):
+                    top = y + 40 * i
+                    for x0, x1, text in ((40, 200, term), (200, 500, meaning)):
+                        page.draw_rect(pymupdf.Rect(x0, top, x1, top + 40))
+                        page.insert_text((x0 + 5, top + 15), text, fontsize=11)
+                continue
+            bold = ln.startswith("b:")
+            text = ln[2:] if bold else ln
+            for k in range(0, len(text), 90):
+                page.insert_text((40, y), text[k:k + 90], fontname="hebo" if bold else "helv", fontsize=11)
+                y += 15
+    return pymupdf.open(stream=doc.tobytes())
+
+
+def test_policy_in_parts_keeps_its_own_clause_numbers():
+    r = parse(parts_pdf())
+    by_no = {c.clause_no: c for c in r.chunks}
+    assert not r.warnings and len(by_no) == len(r.chunks)
+    assert by_no["B.1(1)"].clause_title == "Age" and "age at last birthday" in by_no["B.1(1)"].text
+    assert "30 days" in by_no["II.11"].text and "15 days" in by_no["II.11"].text  # sub-clauses stay together
+    assert by_no["III.11"].clause_title == "Death Claim"  # the same number in another section
+    assert by_no["II.12.2"].clause_title == "Surrender Value" and "30%" in by_no["II.12.2"].text
+    revival = [n for n in by_no if n.startswith("II.13")]
+    assert len(revival) > 1 and all("." in n.split("II.13")[1] for n in revival)  # a long one is separated by clause
+    text = " ".join(c.text for c in r.chunks)
+    assert "WELCOME" not in text and "Page 4" not in text and "An Individual, Non-Linked" not in text
+
+
+def test_general_policies_do_not_use_the_parts_reader(parsed):
+    assert "2.3" in {c.clause_no for c in parsed[("MM-PCP", "2024-04")].chunks}

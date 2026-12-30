@@ -8,12 +8,12 @@ from datetime import date
 import pymupdf
 
 from ..acl import load_users
+from ..rules import PRODUCT_LINES
 
-PRODUCT_LINES = ("Motor", "Health", "Home")
 FIELDS = ("doc_id", "title", "product_line", "branch", "uin", "version", "effective_from", "effective_to")
 UIN_PATTERNS = [
-    re.compile(r"\bSAMPLE-MM-[A-Z]{3}-[A-Z]{2,4}-V\d{2}\b"),
-    re.compile(r"\b[A-Z]{5}\d{3}[A-Z]{2}\d{4}V\d{6}\b"),  # IRDAI-style UIN
+    re.compile(r"\b111[A-Z]\d{3}V\d{2}\b"),  # SBI Life: 111 is its IRDAI registration number
+    re.compile(r"\b\d{3}[A-Z]\d{3}V\d{2}\b"),  # any life insurer
 ]
 DOC_ID_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]{1,39}$")
 VERSION_RE = re.compile(r"^[A-Za-z0-9.\-]{1,20}$")
@@ -29,7 +29,7 @@ def validate(meta: dict) -> tuple[dict, list[str]]:
     errors = []
     m["doc_id"] = m["doc_id"].upper()
     if not DOC_ID_RE.match(m["doc_id"]):
-        errors.append("Document ID: use capital letters, digits and hyphens (e.g. MM-PCP).")
+        errors.append("Document ID: use capital letters, digits and hyphens (e.g. 111N000).")
     if not m["title"]:
         errors.append("Title is required.")
     if m["product_line"] not in PRODUCT_LINES:
@@ -38,7 +38,7 @@ def validate(meta: dict) -> tuple[dict, list[str]]:
     if m["branch"] != "ALL" and m["branch"] not in known_branches():
         errors.append(f"Branch must be ALL or one of {', '.join(sorted(known_branches()))}.")
     if not VERSION_RE.match(m["version"]):
-        errors.append("Version is required (e.g. 2024-04).")
+        errors.append("Version is required (e.g. V01 or 2024-04).")
     try:
         start = date.fromisoformat(m["effective_from"])
     except ValueError:
@@ -70,7 +70,7 @@ def suggest(data: bytes, filename: str) -> dict:
 
     props = doc.metadata or {}
     keywords = props.get("keywords") or ""
-    if "meridian-poc" in keywords:
+    if "claims-poc" in keywords:
         for part in keywords.split(";"):
             if "=" in part:
                 k, v = part.split("=", 1)
@@ -85,6 +85,10 @@ def suggest(data: bytes, filename: str) -> dict:
             if m := p.search(text):
                 out["uin"] = m.group(0)
                 break
+    # A life UIN is the product code plus its version: 111N000V01.
+    if m := re.fullmatch(r"(\d{3}[A-Z]\d{3})(V\d{2})", out["uin"]):
+        out["doc_id"] = out["doc_id"] or m.group(1)
+        out["version"] = out["version"] or m.group(2)
     if not out["doc_id"]:
         out["doc_id"] = re.sub(r"[^A-Z0-9-]", "-", stem.split("_")[0].upper())[:40]
     if not out["version"]:
@@ -93,9 +97,12 @@ def suggest(data: bytes, filename: str) -> dict:
     if not out["product_line"]:
         low = text.lower()
         scores = {
-            "Motor": sum(low.count(w) for w in ("vehicle", "motor", "driving", "garage")),
-            "Health": sum(low.count(w) for w in ("hospital", "medical", "illness", "treatment")),
-            "Home": sum(low.count(w) for w in ("building", "contents", "burglary", "home")),
+            "Term": sum(low.count(w) for w in ("pure risk", "term insurance", "term assurance")),
+            "ULIP": sum(low.count(w) for w in ("unit linked", "unit-linked", "fund value", "nav")),
+            "Pension": sum(low.count(w) for w in ("pension", "annuity", "vesting")),
+            "Child": sum(low.count(w) for w in ("child plan", "child's", "education")),
+            "Group": sum(low.count(w) for w in ("master policy", "group insurance", "member")),
+            "Savings": sum(low.count(w) for w in ("endowment", "savings", "bonus", "maturity benefit")),
         }
         best = max(scores, key=scores.get)
         out["product_line"] = best if scores[best] > 0 else ""
@@ -104,6 +111,6 @@ def suggest(data: bytes, filename: str) -> dict:
         "valid": True,
         "pages": doc.page_count,
         "has_text": has_text,
-        "from_properties": "meridian-poc" in keywords,
+        "from_properties": "claims-poc" in keywords,
         "metadata": out,
     }

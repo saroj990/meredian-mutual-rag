@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2002
+Name: Saanvi Malhotra
+PAN: RFXHF8070S
+Verified against original: yes

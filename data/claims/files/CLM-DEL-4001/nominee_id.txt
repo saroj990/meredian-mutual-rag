@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-4001
+Name: Navya Rao
+PAN: DXWPX9110T
+Verified against original: yes

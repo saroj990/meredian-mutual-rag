@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3003
+Name: Navya Chauhan
+PAN: WLCZN8588N
+Verified against original: yes

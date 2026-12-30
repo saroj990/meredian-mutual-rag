@@ -1,4 +1,4 @@
--- Schema for the Meridian Mutual claims assistant POC.
+-- Schema for the SBI Life claims assistant POC.
 -- Runs once, when the Postgres volume is first created (`make reset` recreates it).
 
 CREATE EXTENSION IF NOT EXISTS vector;

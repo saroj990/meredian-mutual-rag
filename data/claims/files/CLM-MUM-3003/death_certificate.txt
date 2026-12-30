@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3003
+Name of deceased: Advait Joshi
+Date of death: 2026-12-03
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

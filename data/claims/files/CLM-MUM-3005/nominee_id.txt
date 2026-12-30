@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3005
+Name: Anika Bhatia
+PAN: ESSAQ4000V
+Verified against original: yes

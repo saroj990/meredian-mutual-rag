@@ -17,6 +17,7 @@ from ..sse import sse, sse_response
 router = APIRouter(prefix="/api")
 
 Mode = Literal["policy", "summary", "status", "draft"]
+Language = Literal["en", "hi"]
 
 
 class NewConversation(BaseModel):
@@ -26,7 +27,8 @@ class NewConversation(BaseModel):
 
 class NewMessage(BaseModel):
     content: str = Field(min_length=1, max_length=2000)
-    as_of: str | None = Field(default=None, description="Date of loss, YYYY-MM-DD (policy mode)")
+    as_of: str | None = Field(default=None, description="Policy start date, YYYY-MM-DD (policy mode)")
+    language: Language = "en"
 
 
 class Feedback(BaseModel):
@@ -66,9 +68,9 @@ async def delete_conversation(conversation_id: uuid.UUID, user: UserContext = De
 async def post_message(conversation_id: uuid.UUID, body: NewMessage, user: UserContext = Depends(current_user)):
     conv = await conversations.get_owned(user.user_id, conversation_id)
     if conv["mode"] == "policy":
-        events = handle_policy_message(user, conversation_id, body.content.strip(), body.as_of, get_llm())
+        events = handle_policy_message(user, conversation_id, body.content.strip(), body.as_of, get_llm(), body.language)
     else:
-        events = claims.handle_claim_message(user, conv, body.content.strip(), get_llm())
+        events = claims.handle_claim_message(user, conv, body.content.strip(), get_llm(), body.language)
 
     async def gen():
         async for event, data in events:

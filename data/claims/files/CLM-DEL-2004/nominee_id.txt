@@ -1,0 +1,5 @@
+NOMINEE ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-DEL-2004
+Name: Ishita Rao
+PAN: FGKWK9701G
+Verified against original: yes

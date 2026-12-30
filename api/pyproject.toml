@@ -1,7 +1,7 @@
 [project]
 name = "claims-assistant"
 version = "0.1.0"
-description = "Meridian Mutual claims assistant: local proof of concept"
+description = "SBI Life claims assistant: local proof of concept"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.115.*",

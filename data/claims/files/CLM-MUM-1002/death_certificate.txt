@@ -1,0 +1,6 @@
+DEATH CERTIFICATE (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-1002
+Name of deceased: Ishita Pillai
+Date of death: 2026-11-14
+Place of death: Seaview Demo Hospital, Bandra
+Issued by: Demo Municipal Corporation

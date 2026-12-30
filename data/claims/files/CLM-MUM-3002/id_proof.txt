@@ -1,0 +1,5 @@
+ID PROOF (SYNTHETIC TEST DATA)
+Claim number: CLM-MUM-3002
+Name: Arjun Rao
+PAN: HGSRM1474A
+Verified against original: yes
